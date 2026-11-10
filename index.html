@@ -92,237 +92,224 @@
         <span class="hidden text-[0.92rem] text-[#64716c] md:block">Personas, personajes, técnicos, ensayos, funciones y reparto.</span>
       </summary>
       <section aria-labelledby="modelo-conceptual" class="mb-7 min-w-0">
-        <h3 id="modelo-conceptual" class="mb-2 text-[1.12rem] font-bold text-[#245c49]">Modelo conceptual</h3>
-        <p class="mb-4 text-[#64716c]">Entidades y relaciones originales del modelo documentado. Los rectángulos muestran entidades y sus atributos; los rombos, relaciones; las elipses, atributos propios de las relaciones. Los subtipos heredan los datos de PARTICIPANTES.</p>
-        <div class="min-w-0 overflow-x-auto rounded-[14px] border border-[#dce1d8] bg-[#fffefa] p-3.5 md:p-6" tabindex="0" role="region" aria-label="Diagrama conceptual, desplazable horizontalmente">
-          <figure class='m-0 mb-7'><figcaption class='mb-3 font-bold text-[#245c49]'>Participantes, especialización y capacidades (N:M)</figcaption><svg class='block h-auto w-full min-w-[960px] font-[Segoe_UI,Arial,sans-serif]' viewBox='0 0 1000 680' role='img' aria-labelledby='concepto-capacidades-title concepto-capacidades-desc'><title id='concepto-capacidades-title'>Participantes, especialización y capacidades (N:M)</title><desc id='concepto-capacidades-desc'>Especialización total y solapada. Cada subtipo hereda los atributos del participante. Relaciones de capacidad muchos a muchos.</desc><path d='M500 130 V160 M506 130 V160 M500 200 V225 H180 V250 M500 225 H820 V250' fill='none' stroke='#bc8540' stroke-width='2'/><g transform='translate(355 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>PARTICIPANTES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_participante · nombre</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>apellido_1 · apellido_2 · movil</text></g><circle cx='503' cy='180' r='20' fill='#fffefa' stroke='#bc8540' stroke-width='2'/><text x='503' y='185' font-size='18' fill='#245c49' text-anchor='middle'>o</text><text x='730' y='180' font-size='16' fill='#245c49' text-anchor='middle'>TOTAL y SOLAPADA</text><text x='730' y='201' font-size='13' fill='#245c49' text-anchor='middle'>Doble línea: total · o: solapada</text><g transform='translate(35 250)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>ACTORES_ACTRICES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>Atributos heredados de PARTICIPANTES</text></g><g transform='translate(675 250)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>TECNICOS</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>Atributos heredados de PARTICIPANTES</text></g><text x='180' y='242' font-size='12' fill='#245c49' text-anchor='middle'>1:1 con su participante · 0..1 por subtipo</text><text x='820' y='242' font-size='12' fill='#245c49' text-anchor='middle'>1:1 con su participante · 0..1 por subtipo</text><path d='M180 360 V408 M180 492 V550 M820 360 V408 M820 492 V550' fill='none' stroke='#bc8540' stroke-width='2'/><polygon points='180,408 315,450 180,492 45,450' fill='#f0e9f6' stroke='#aa91ba' stroke-width='2'/><text x='180' y='455' font-size='14' fill='#245c49' text-anchor='middle'>Puede interpretar</text><polygon points='820,408 955,450 820,492 685,450' fill='#f0e9f6' stroke='#aa91ba' stroke-width='2'/><text x='820' y='455' font-size='14' fill='#245c49' text-anchor='middle'>Puede desempeñar</text><text x='200' y='390' font-size='14' fill='#245c49' text-anchor='middle'>0..N</text><text x='200' y='530' font-size='14' fill='#245c49' text-anchor='middle'>0..N</text><text x='840' y='390' font-size='14' fill='#245c49' text-anchor='middle'>0..N</text><text x='840' y='530' font-size='14' fill='#245c49' text-anchor='middle'>0..N</text><g transform='translate(35 550)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>PERSONAJES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_personaje · nombre</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>tipo · descripcion</text></g><g transform='translate(675 550)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>ESPECIALIDADES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_especialidad · nombre</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>descripcion</text></g></svg></figure><figure class='m-0 mb-7'><figcaption class='mb-3 font-bold text-[#245c49]'>Planificación de escenas (N:M)</figcaption><svg class='block h-auto w-full min-w-[960px] font-[Segoe_UI,Arial,sans-serif]' viewBox='0 0 1000 160' role='img' aria-labelledby='concepto-escenas-title concepto-escenas-desc'><title id='concepto-escenas-title'>Planificación de escenas (N:M)</title><desc id='concepto-escenas-desc'>Un ensayo incluye cero o muchas escenas y una escena puede incluirse en cero o muchos ensayos, sin registrar repeticiones.</desc><path d='M320 75 H365 M635 75 H680' fill='none' stroke='#bc8540' stroke-width='2'/><g transform='translate(30 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>ENSAYOS</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_ensayo · fecha · hora</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>tipo · lugar · observaciones</text></g><g transform='translate(680 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>ESCENAS</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_escena · numero_escena</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>titulo · descripcion</text><text x='145' y='87' font-size='13' fill='#245c49' text-anchor='middle'>duracion_estimada</text></g><polygon points='500,33 635,75 500,117 365,75' fill='#f0e9f6' stroke='#aa91ba' stroke-width='2'/><text x='500' y='80' font-size='14' fill='#245c49' text-anchor='middle'>Incluye</text><text x='341' y='60' font-size='12' fill='#245c49' text-anchor='middle'>0..N</text><text x='657' y='60' font-size='12' fill='#245c49' text-anchor='middle'>0..N</text></svg></figure><figure class='m-0 mb-7'><figcaption class='mb-3 font-bold text-[#245c49]'>Convocatoria artística (N:N:N)</figcaption><svg class='block h-auto w-full min-w-[960px] font-[Segoe_UI,Arial,sans-serif]' viewBox='0 0 1000 345' role='img' aria-labelledby='concepto-convoca-actor-title concepto-convoca-actor-desc'><title id='concepto-convoca-actor-title'>Convocatoria artística (N:N:N)</title><desc id='concepto-convoca-actor-desc'>Cada convocatoria vincula exactamente un actor, un personaje y un ensayo. El sustituto opcional es otro actor autorizado para el mismo personaje.</desc><path d='M165 130 V205 H365 M500 130 V163 M835 130 V205 H635' fill='none' stroke='#bc8540' stroke-width='2'/><g transform='translate(20 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>ACTORES_ACTRICES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>Atributos heredados de PARTICIPANTES</text></g><g transform='translate(355 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>PERSONAJES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_personaje · nombre</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>tipo · descripcion</text></g><g transform='translate(690 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>ENSAYOS</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_ensayo · fecha · hora</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>tipo · lugar · observaciones</text></g><polygon points='500,163 635,205 500,247 365,205' fill='#f0e9f6' stroke='#aa91ba' stroke-width='2'/><text x='500' y='210' font-size='14' fill='#245c49' text-anchor='middle'>Es convocado para</text><text x='195' y='180' font-size='14' fill='#245c49' text-anchor='middle'>N</text><text x='530' y='152' font-size='14' fill='#245c49' text-anchor='middle'>N</text><text x='805' y='180' font-size='14' fill='#245c49' text-anchor='middle'>N</text><path d='M500 247 V275' fill='none' stroke='#bc8540' stroke-width='2'/><ellipse cx='500' cy='297' rx='190' ry='22' fill='#fffefa' stroke='#9cafa2'/><text x='500' y='302' font-size='13' fill='#245c49' text-anchor='middle'>observaciones · estado_asistencia</text><path d='M400 218 H335 V255 H165 V130' fill='none' stroke='#bc8540' stroke-width='2'/><text x='170' y='278' font-size='12' fill='#245c49' text-anchor='middle'>Sustituto: 0..1 por convocatoria</text><text x='170' y='299' font-size='12' fill='#245c49' text-anchor='middle'>Actor: 0..N sustituciones</text></svg></figure><figure class='m-0 mb-7'><figcaption class='mb-3 font-bold text-[#245c49]'>Convocatoria técnica (N:N:N)</figcaption><svg class='block h-auto w-full min-w-[960px] font-[Segoe_UI,Arial,sans-serif]' viewBox='0 0 1000 345' role='img' aria-labelledby='concepto-convoca-tecnico-title concepto-convoca-tecnico-desc'><title id='concepto-convoca-tecnico-title'>Convocatoria técnica (N:N:N)</title><desc id='concepto-convoca-tecnico-desc'>Cada convocatoria vincula exactamente un técnico, una especialidad y un ensayo.</desc><path d='M165 130 V205 H365 M500 130 V163 M835 130 V205 H635' fill='none' stroke='#bc8540' stroke-width='2'/><g transform='translate(20 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>TECNICOS</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>Atributos heredados de PARTICIPANTES</text></g><g transform='translate(355 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>ESPECIALIDADES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_especialidad · nombre</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>descripcion</text></g><g transform='translate(690 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>ENSAYOS</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_ensayo · fecha · hora</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>tipo · lugar · observaciones</text></g><polygon points='500,163 635,205 500,247 365,205' fill='#f0e9f6' stroke='#aa91ba' stroke-width='2'/><text x='500' y='210' font-size='14' fill='#245c49' text-anchor='middle'>Es convocado para</text><text x='195' y='180' font-size='14' fill='#245c49' text-anchor='middle'>N</text><text x='530' y='152' font-size='14' fill='#245c49' text-anchor='middle'>N</text><text x='805' y='180' font-size='14' fill='#245c49' text-anchor='middle'>N</text><path d='M500 247 V275' fill='none' stroke='#bc8540' stroke-width='2'/><ellipse cx='500' cy='297' rx='190' ry='22' fill='#fffefa' stroke='#9cafa2'/><text x='500' y='302' font-size='13' fill='#245c49' text-anchor='middle'>observaciones</text></svg></figure><figure class='m-0 mb-7'><figcaption class='mb-3 font-bold text-[#245c49]'>Reparto artístico (1:N:N)</figcaption><svg class='block h-auto w-full min-w-[960px] font-[Segoe_UI,Arial,sans-serif]' viewBox='0 0 1000 345' role='img' aria-labelledby='concepto-reparto-title concepto-reparto-desc'><title id='concepto-reparto-title'>Reparto artístico (1:N:N)</title><desc id='concepto-reparto-desc'>Fijados un personaje y una representación hay como máximo un actor asignado. Un actor puede interpretar varios personajes en la misma representación.</desc><path d='M165 130 V205 H365 M500 130 V163 M835 130 V205 H635' fill='none' stroke='#bc8540' stroke-width='2'/><g transform='translate(20 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>ACTORES_ACTRICES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>Atributos heredados de PARTICIPANTES</text></g><g transform='translate(355 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>PERSONAJES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_personaje · nombre</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>tipo · descripcion</text></g><g transform='translate(690 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>REPRESENTACIONES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_representacion · fecha · hora</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>lugar · observaciones</text></g><polygon points='500,163 635,205 500,247 365,205' fill='#f0e9f6' stroke='#aa91ba' stroke-width='2'/><text x='500' y='210' font-size='14' fill='#245c49' text-anchor='middle'>Interpreta en</text><text x='195' y='180' font-size='14' fill='#245c49' text-anchor='middle'>1</text><text x='530' y='152' font-size='14' fill='#245c49' text-anchor='middle'>N</text><text x='805' y='180' font-size='14' fill='#245c49' text-anchor='middle'>N</text><path d='M500 247 V275' fill='none' stroke='#bc8540' stroke-width='2'/><ellipse cx='500' cy='297' rx='190' ry='22' fill='#fffefa' stroke='#9cafa2'/><text x='500' y='302' font-size='13' fill='#245c49' text-anchor='middle'>observaciones</text></svg></figure><figure class='m-0 mb-7'><figcaption class='mb-3 font-bold text-[#245c49]'>Reparto técnico (N:1:N)</figcaption><svg class='block h-auto w-full min-w-[960px] font-[Segoe_UI,Arial,sans-serif]' viewBox='0 0 1000 345' role='img' aria-labelledby='concepto-reparto-tecnico-title concepto-reparto-tecnico-desc'><title id='concepto-reparto-tecnico-title'>Reparto técnico (N:1:N)</title><desc id='concepto-reparto-tecnico-desc'>Fijados un técnico y una representación hay como máximo una especialidad asignada. Varios técnicos pueden cubrir la misma especialidad.</desc><path d='M165 130 V205 H365 M500 130 V163 M835 130 V205 H635' fill='none' stroke='#bc8540' stroke-width='2'/><g transform='translate(20 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>TECNICOS</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>Atributos heredados de PARTICIPANTES</text></g><g transform='translate(355 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>ESPECIALIDADES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_especialidad · nombre</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>descripcion</text></g><g transform='translate(690 20)'><rect width='290' height='110' rx='10' fill='#e8f1eb' stroke='#9cafa2' stroke-width='2'/><text x='145' y='25' font-size='16' fill='#245c49' text-anchor='middle'>REPRESENTACIONES</text><text x='145' y='49' font-size='13' fill='#245c49' text-anchor='middle'>id_representacion · fecha · hora</text><text x='145' y='68' font-size='13' fill='#245c49' text-anchor='middle'>lugar · observaciones</text></g><polygon points='500,163 635,205 500,247 365,205' fill='#f0e9f6' stroke='#aa91ba' stroke-width='2'/><text x='500' y='210' font-size='14' fill='#245c49' text-anchor='middle'>Desempeña en</text><text x='195' y='180' font-size='14' fill='#245c49' text-anchor='middle'>N</text><text x='530' y='152' font-size='14' fill='#245c49' text-anchor='middle'>1</text><text x='805' y='180' font-size='14' fill='#245c49' text-anchor='middle'>N</text><path d='M500 247 V275' fill='none' stroke='#bc8540' stroke-width='2'/><ellipse cx='500' cy='297' rx='190' ry='22' fill='#fffefa' stroke='#9cafa2'/><text x='500' y='302' font-size='13' fill='#245c49' text-anchor='middle'>observaciones</text></svg></figure>
+        <h3 id="modelo-conceptual" class="mb-2 text-[1.12rem] font-bold text-[#245c49]">Modelo conceptual integrado</h3>
+        <p class="mb-4 text-[#64716c]">Un único diagrama: las ocho entidades se representan una sola vez y las siete tablas asociativas se expresan como relaciones, con sus nombres documentados. Los atributos se distinguen mediante elipses. Las anotaciones del mismo SVG conservan las claves y referencias del modelo relacional.</p>
+        <p class="mb-4 text-[#64716c]">Vista general ajustada al ancho de la pantalla. <a href="img/diagrama-er.svg" target="_blank" rel="noopener" class="font-semibold underline text-[#245c49]">Abrir SVG completo</a> para ampliar, imprimir o guardar.</p>
+        <div class="min-w-0 rounded-[14px] border border-[#dce1d8] bg-[#fffefa] p-3.5 md:p-6" role="region" aria-label="Vista general del diagrama E/R integrado">
+<svg xmlns='http://www.w3.org/2000/svg' id='er-integrado' viewBox='0 0 2800 2460' width='2800' height='2460' role='img' aria-labelledby='er-title er-desc' style='display:block;width:100%;height:auto;max-width:100%;font-family:Segoe UI,Arial,sans-serif'>
+<title id="er-title">Els Pastorets 2026 — diagrama E/R integrado</title><desc id="er-desc">Ocho entidades y siete relaciones corresponden exactamente a las quince tablas documentadas. Especialización total y solapada, capacidades, convocatorias, sustituciones, escenas y repartos. Claves y referencias compuestas al pie.</desc>
+<style>#er-integrado text{text-anchor:middle;fill:#245c49;font-size:19px}#er-integrado .name{font-size:21px;font-weight:700}#er-integrado .relname{font-size:17px;font-weight:700}#er-integrado .small{font-size:17px}#er-integrado .attr{font-size:18px}#er-integrado .key{text-decoration:underline}#er-integrado .entity{fill:#e8f1eb;stroke:#245c49;stroke-width:2}#er-integrado .relation{fill:#f0e9f6;stroke:#aa91ba;stroke-width:2}#er-integrado .attribute{fill:#fffefa;stroke:#9cafa2;stroke-width:1.5}#er-integrado .edge{fill:none;stroke:#bc8540;stroke-width:2}#er-integrado .attribute-edge{fill:none;stroke:#9cafa2;stroke-width:1.4}#er-integrado .constraint{fill:none;stroke:#64716c;stroke-width:2;stroke-dasharray:8 6}#er-integrado .note{text-anchor:start;font-size:19px}#er-integrado .heading{text-anchor:start;font-size:23px;font-weight:700}</style>
+<rect width='2800' height='2460' fill='#fffefa'/>
+<text x='1400' y='42' class='name'>ELS PASTORETS 2026 · E/R conceptual integrado</text>
+<path d='M1396 192 V240 M1404 192 V240 M1400 280 V310 H600 V368 M1400 310 H2200 V368' class='edge'/>
+<circle cx='1400' cy='260' r='20' fill='#fffefa' stroke='#bc8540' stroke-width='2'/>
+<text x='1400' y='266' class=''>o</text>
+<text x='1625' y='258' class='name'>TOTAL y SOLAPADA</text>
+<text x='1625' y='284' class='small'>P = A ∪ T; se permite A ∩ T</text>
+<text x='840' y='340' class='small'>0..1 por subtipo; 1 participante por actor</text>
+<text x='1990' y='340' class='small'>0..1 por subtipo; 1 participante por técnico</text>
+<path d='M600 432 V585 M600 715 V918 M2200 432 V585 M2200 715 V918' class='edge'/>
+<text x='635' y='530' class=''>0..N</text>
+<text x='635' y='850' class=''>0..N</text>
+<text x='2235' y='530' class=''>0..N</text>
+<text x='2235' y='850' class=''>0..N</text>
+<path d='M750 400 H1000 V685 M750 950 H820 V750 H830 M1170 750 H1250' class='edge'/>
+<text x='1000' y='510' class=''>N</text>
+<text x='800' y='830' class=''>N</text>
+<text x='1210' y='733' class=''>N</text>
+<path d='M2050 400 H1800 V685 M2050 950 H1980 V750 H1970 M1630 750 H1550' class='edge'/>
+<text x='1800' y='510' class=''>N</text>
+<text x='2000' y='830' class=''>N</text>
+<text x='1590' y='733' class=''>N</text>
+<path d='M750 417 H780 V620 H860 L900 723.235' class='edge'/>
+<text x='875' y='598' class='small'>sustituto: 0..1 / convocatoria</text>
+<text x='875' y='622' class='small'>actor: 0..N sustituciones</text>
+<path d='M600 432 H380 V1200 H830 M600 982 V1080 H1000 V1135 M1170 1200 H1250' class='edge'/>
+<text x='470' y='1180' class=''>1</text>
+<text x='970' y='1080' class=''>N</text>
+<text x='1210' y='1180' class=''>N</text>
+<path d='M2200 432 H2420 V1200 H1970 M2200 982 V1080 H1800 V1135 M1630 1200 H1550' class='edge'/>
+<text x='2335' y='1180' class=''>N</text>
+<text x='1830' y='1080' class=''>1</text>
+<text x='1590' y='1180' class=''>N</text>
+<g data-connection='ENSAYOS-ENSAYOS_ESCENAS' data-from='ENSAYOS' data-to='ENSAYOS_ESCENAS'>
+<title>ENSAYOS conecta exclusivamente con ENSAYOS_ESCENAS; el puente cruza sin conectar el reparto.</title>
+<path d='M1400 782 V810 H1210 V1188 Q1234 1200 1210 1212 V1450 H1230' fill='none' stroke='#fffefa' stroke-width='10'/>
+<path d='M1400 782 V810 H1210 V1188 Q1234 1200 1210 1212 V1450 H1230' class='edge'/>
+</g>
+<g data-connection='ENSAYOS_ESCENAS-ESCENAS' data-from='ENSAYOS_ESCENAS' data-to='ESCENAS'>
+<path d='M1400 1515 V1618' class='edge'/>
+</g>
+<text x='1160' y='1380' class=''>0..N</text>
+<text x='1435' y='1580' class=''>0..N</text>
+<g data-entity='PARTICIPANTES'><rect x='1250' y='128' width='300' height='64' class='entity'/>
+<text x='1400' y='166' class='name'>PARTICIPANTES</text>
+</g>
+<g data-entity='ACTORES_ACTRICES'><rect x='450' y='368' width='300' height='64' class='entity'/>
+<text x='600' y='406' class='name'>ACTORES_ACTRICES</text>
+</g>
+<g data-entity='TECNICOS'><rect x='2050' y='368' width='300' height='64' class='entity'/>
+<text x='2200' y='406' class='name'>TECNICOS</text>
+</g>
+<g data-entity='PERSONAJES'><rect x='450' y='918' width='300' height='64' class='entity'/>
+<text x='600' y='956' class='name'>PERSONAJES</text>
+</g>
+<g data-entity='ESPECIALIDADES'><rect x='2050' y='918' width='300' height='64' class='entity'/>
+<text x='2200' y='956' class='name'>ESPECIALIDADES</text>
+</g>
+<g data-entity='ENSAYOS'><rect x='1250' y='718' width='300' height='64' class='entity'/>
+<text x='1400' y='756' class='name'>ENSAYOS</text>
+</g>
+<g data-entity='REPRESENTACIONES'><rect x='1250' y='1168' width='300' height='64' class='entity'/>
+<text x='1400' y='1206' class='name'>REPRESENTACIONES</text>
+</g>
+<g data-entity='ESCENAS'><rect x='1250' y='1618' width='300' height='64' class='entity'/>
+<text x='1400' y='1656' class='name'>ESCENAS</text>
+</g>
+<g data-relation='ACTORES_PERSONAJES'><polygon points='600,585 770,650 600,715 430,650' class='relation'/>
+<text x='600' y='647' class='relname'>ACTORES_PERSONAJES</text>
+<text x='600' y='672' class='small'>puede interpretar</text>
+</g>
+<g data-relation='TECNICOS_ESPECIALIDADES'><polygon points='2200,585 2370,650 2200,715 2030,650' class='relation'/>
+<text x='2200' y='647' class='relname'>TECNICOS_ESPECIALIDADES</text>
+<text x='2200' y='672' class='small'>puede desempeñar</text>
+</g>
+<g data-relation='CONVOCATORIAS_ACTORES'><polygon points='1000,685 1170,750 1000,815 830,750' class='relation'/>
+<text x='1000' y='747' class='relname'>CONVOCATORIAS_ACTORES</text>
+<text x='1000' y='772' class='small'>convocado para</text>
+</g>
+<g data-relation='CONVOCATORIAS_TECNICOS'><polygon points='1800,685 1970,750 1800,815 1630,750' class='relation'/>
+<text x='1800' y='747' class='relname'>CONVOCATORIAS_TECNICOS</text>
+<text x='1800' y='772' class='small'>convocado para</text>
+</g>
+<g data-relation='REPARTOS'><polygon points='1000,1135 1170,1200 1000,1265 830,1200' class='relation'/>
+<text x='1000' y='1197' class='relname'>REPARTOS</text>
+<text x='1000' y='1222' class='small'>interpreta en</text>
+</g>
+<g data-relation='REPARTOS_TECNICOS'><polygon points='1800,1135 1970,1200 1800,1265 1630,1200' class='relation'/>
+<text x='1800' y='1197' class='relname'>REPARTOS_TECNICOS</text>
+<text x='1800' y='1222' class='small'>desempeña en</text>
+</g>
+<g data-relation='ENSAYOS_ESCENAS'><polygon points='1400,1385 1570,1450 1400,1515 1230,1450' class='relation'/>
+<text x='1400' y='1447' class='relname'>ENSAYOS_ESCENAS</text>
+<text x='1400' y='1472' class='small'>incluye · sin repeticiones</text>
+</g>
+<path d='M1400 128 L880 90' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 128 L880 90' class='attribute-edge'/>
+<ellipse cx='880' cy='90' rx='117' ry='23' class='attribute'/>
+<text x='880' y='95' class='attr key'>id_participante</text>
+<path d='M1400 128 L1140 90' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 128 L1140 90' class='attribute-edge'/>
+<ellipse cx='1140' cy='90' rx='117' ry='23' class='attribute'/>
+<text x='1140' y='95' class='attr'>nombre</text>
+<path d='M1400 128 L1400 90' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 128 L1400 90' class='attribute-edge'/>
+<ellipse cx='1400' cy='90' rx='117' ry='23' class='attribute'/>
+<text x='1400' y='95' class='attr'>apellido_1</text>
+<path d='M1400 128 L1660 90' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 128 L1660 90' class='attribute-edge'/>
+<ellipse cx='1660' cy='90' rx='117' ry='23' class='attribute'/>
+<text x='1660' y='95' class='attr'>apellido_2</text>
+<path d='M1400 128 L1920 90' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 128 L1920 90' class='attribute-edge'/>
+<ellipse cx='1920' cy='90' rx='117' ry='23' class='attribute'/>
+<text x='1920' y='95' class='attr'>movil</text>
+<text x='600' y='462' class='small'>PK/FK heredada: id_participante</text>
+<text x='2200' y='462' class='small'>PK/FK heredada: id_participante</text>
+<path d='M450 950 L220 850' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M450 950 L220 850' class='attribute-edge'/>
+<ellipse cx='220' cy='850' rx='117' ry='23' class='attribute'/>
+<text x='220' y='855' class='attr key'>id_personaje</text>
+<path d='M450 950 L220 915' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M450 950 L220 915' class='attribute-edge'/>
+<ellipse cx='220' cy='915' rx='117' ry='23' class='attribute'/>
+<text x='220' y='920' class='attr'>nombre</text>
+<path d='M450 950 L220 980' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M450 950 L220 980' class='attribute-edge'/>
+<ellipse cx='220' cy='980' rx='117' ry='23' class='attribute'/>
+<text x='220' y='985' class='attr'>tipo</text>
+<path d='M450 950 L220 1045' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M450 950 L220 1045' class='attribute-edge'/>
+<ellipse cx='220' cy='1045' rx='117' ry='23' class='attribute'/>
+<text x='220' y='1050' class='attr'>descripcion</text>
+<path d='M2350 950 L2580 880' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M2350 950 L2580 880' class='attribute-edge'/>
+<ellipse cx='2580' cy='880' rx='117' ry='23' class='attribute'/>
+<text x='2580' y='885' class='attr key'>id_especialidad</text>
+<path d='M2350 950 L2580 945' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M2350 950 L2580 945' class='attribute-edge'/>
+<ellipse cx='2580' cy='945' rx='117' ry='23' class='attribute'/>
+<text x='2580' y='950' class='attr'>nombre [UK]</text>
+<path d='M2350 950 L2580 1010' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M2350 950 L2580 1010' class='attribute-edge'/>
+<ellipse cx='2580' cy='1010' rx='117' ry='23' class='attribute'/>
+<text x='2580' y='1015' class='attr'>descripcion</text>
+<path d='M1400 718 L1280 480' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1280 480' class='attribute-edge'/>
+<ellipse cx='1280' cy='480' rx='117' ry='23' class='attribute'/>
+<text x='1280' y='485' class='attr key'>id_ensayo</text>
+<path d='M1400 718 L1520 480' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1520 480' class='attribute-edge'/>
+<ellipse cx='1520' cy='480' rx='117' ry='23' class='attribute'/>
+<text x='1520' y='485' class='attr'>fecha</text>
+<path d='M1400 718 L1280 545' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1280 545' class='attribute-edge'/>
+<ellipse cx='1280' cy='545' rx='117' ry='23' class='attribute'/>
+<text x='1280' y='550' class='attr'>hora</text>
+<path d='M1400 718 L1520 545' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1520 545' class='attribute-edge'/>
+<ellipse cx='1520' cy='545' rx='117' ry='23' class='attribute'/>
+<text x='1520' y='550' class='attr'>tipo</text>
+<path d='M1400 718 L1280 610' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1280 610' class='attribute-edge'/>
+<ellipse cx='1280' cy='610' rx='117' ry='23' class='attribute'/>
+<text x='1280' y='615' class='attr'>lugar</text>
+<path d='M1400 718 L1520 610' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1520 610' class='attribute-edge'/>
+<ellipse cx='1520' cy='610' rx='117' ry='23' class='attribute'/>
+<text x='1520' y='615' class='attr'>observaciones</text>
+<path d='M1400 1168 L1340 950' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1168 L1340 950' class='attribute-edge'/><ellipse cx='1340' cy='950' rx='117' ry='23' class='attribute'/><text x='1340' y='955' class='attr key'>id_representacion</text>
+<path d='M1400 1168 L1580 950' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1168 L1580 950' class='attribute-edge'/><ellipse cx='1580' cy='950' rx='117' ry='23' class='attribute'/><text x='1580' y='955' class='attr'>fecha</text>
+<path d='M1400 1168 L1340 1015' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1168 L1340 1015' class='attribute-edge'/><ellipse cx='1340' cy='1015' rx='117' ry='23' class='attribute'/><text x='1340' y='1020' class='attr'>hora</text>
+<path d='M1400 1168 L1580 1015' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1168 L1580 1015' class='attribute-edge'/><ellipse cx='1580' cy='1015' rx='117' ry='23' class='attribute'/><text x='1580' y='1020' class='attr'>lugar</text>
+<path d='M1400 1168 L1340 1080' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1168 L1340 1080' class='attribute-edge'/><ellipse cx='1340' cy='1080' rx='117' ry='23' class='attribute'/><text x='1340' y='1085' class='attr'>observaciones</text>
+<path d='M1400 1682 L880 1740' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1682 L880 1740' class='attribute-edge'/>
+<ellipse cx='880' cy='1740' rx='117' ry='23' class='attribute'/>
+<text x='880' y='1745' class='attr key'>id_escena</text>
+<path d='M1400 1682 L1140 1740' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1682 L1140 1740' class='attribute-edge'/>
+<ellipse cx='1140' cy='1740' rx='117' ry='23' class='attribute'/>
+<text x='1140' y='1745' class='attr'>numero_escena [UK]</text>
+<path d='M1400 1682 L1400 1740' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1682 L1400 1740' class='attribute-edge'/>
+<ellipse cx='1400' cy='1740' rx='117' ry='23' class='attribute'/>
+<text x='1400' y='1745' class='attr'>titulo</text>
+<path d='M1400 1682 L1660 1740' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1682 L1660 1740' class='attribute-edge'/>
+<ellipse cx='1660' cy='1740' rx='117' ry='23' class='attribute'/>
+<text x='1660' y='1745' class='attr'>descripcion</text>
+<path d='M1400 1682 L1920 1740' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1682 L1920 1740' class='attribute-edge'/>
+<ellipse cx='1920' cy='1740' rx='117' ry='23' class='attribute'/>
+<text x='1920' y='1745' class='attr'>duracion_estimada</text>
+<path d='M1000 815 L930 865' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1000 815 L930 865' class='attribute-edge'/>
+<ellipse cx='930' cy='865' rx='117' ry='23' class='attribute'/>
+<text x='930' y='870' class='attr'>observaciones</text>
+<path d='M1000 815 L1080 920' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1000 815 L1080 920' class='attribute-edge'/>
+<ellipse cx='1080' cy='920' rx='117' ry='23' class='attribute'/>
+<text x='1080' y='925' class='attr'>estado_asistencia</text>
+<path d='M1800 815 L1800 865' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1800 815 L1800 865' class='attribute-edge'/>
+<ellipse cx='1800' cy='865' rx='117' ry='23' class='attribute'/>
+<text x='1800' y='870' class='attr'>observaciones</text>
+<path d='M1000 1265 L1000 1310' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1000 1265 L1000 1310' class='attribute-edge'/>
+<ellipse cx='1000' cy='1310' rx='117' ry='23' class='attribute'/>
+<text x='1000' y='1315' class='attr'>observaciones</text>
+<path d='M1800 1265 L1800 1310' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1800 1265 L1800 1310' class='attribute-edge'/>
+<ellipse cx='1800' cy='1310' rx='117' ry='23' class='attribute'/>
+<text x='1800' y='1315' class='attr'>observaciones</text>
+<text x='1400' y='1810' class='small'>Rectángulo = entidad · Rombo = relación (tabla asociativa) · Elipse = atributo · Subrayado = identificador · UK = único</text>
+<text x='1400' y='1840' class='small'>Binarias: mínimo..máximo por entidad. Ternarias: máximo junto al extremo fijando los otros dos; participación individual 0..N.</text>
+<text x='1400' y='1870' class='small'>Cada ocurrencia ternaria une exactamente uno de cada extremo principal. Puente curvo con separación blanca: cruce sin conexión. Las restricciones de capacidad se detallan al pie.</text>
+<text x='60' y='1920' class='heading'>CLAVES Y REFERENCIAS · correspondencia exacta con las 15 tablas</text>
+<text x='60' y='1955' class='note'>PARTICIPANTES: PK(id_participante). ACTORES_ACTRICES y TECNICOS: PK/FK(id_participante) → PARTICIPANTES.</text>
+<text x='60' y='1986' class='note'>PERSONAJES: PK(id_personaje). ESPECIALIDADES: PK(id_especialidad), UK(nombre). ESCENAS: PK(id_escena), UK(numero_escena).</text>
+<text x='60' y='2017' class='note'>ENSAYOS: PK(id_ensayo). REPRESENTACIONES: PK(id_representacion). Los subtipos heredan los datos personales; no se duplican.</text>
+<text x='60' y='2048' class='note'>ACTORES_PERSONAJES: PK(id_participante, id_personaje); FK a ACTORES_ACTRICES y PERSONAJES. TECNICOS_ESPECIALIDADES: PK(id_participante, id_especialidad); FK a TECNICOS y ESPECIALIDADES.</text>
+<text x='60' y='2079' class='note'>ENSAYOS_ESCENAS: PK(id_ensayo, id_escena); FK solo a ENSAYOS y ESCENAS, nunca a REPRESENTACIONES. CONVOCATORIAS_ACTORES: PK(id_ensayo, id_participante, id_personaje); FK(id_ensayo) → ENSAYOS.</text>
+<text x='60' y='2110' class='note'>CONVOCATORIAS_ACTORES: FK(id_participante, id_personaje) → ACTORES_PERSONAJES; FK opcional(id_sustituto, id_personaje) → ACTORES_PERSONAJES. id_sustituto implementa el rol sustituto.</text>
+<text x='60' y='2141' class='note'>CONVOCATORIAS_TECNICOS: PK(id_ensayo, id_participante, id_especialidad); FK(id_ensayo) → ENSAYOS; FK(id_participante, id_especialidad) → TECNICOS_ESPECIALIDADES.</text>
+<text x='60' y='2172' class='note'>REPARTOS: PK(id_representacion, id_personaje); FK(id_representacion) → REPRESENTACIONES; FK(id_participante, id_personaje) → ACTORES_PERSONAJES.</text>
+<text x='60' y='2203' class='note'>REPARTOS_TECNICOS: PK(id_representacion, id_participante, id_especialidad), UK(id_representacion, id_participante); FK(id_representacion) → REPRESENTACIONES;</text>
+<text x='60' y='2234' class='note'>FK(id_participante, id_especialidad) → TECNICOS_ESPECIALIDADES. La UK limita a una especialidad por técnico y función; varios técnicos pueden cubrir la misma especialidad.</text>
+<text x='60' y='2295' class='heading'>RESTRICCIONES DE NEGOCIO</text>
+<text x='60' y='2330' class='note'>Sustituto: NULL o un actor distinto del convocado, autorizado para el mismo personaje; solo si estado_asistencia = ausente. Estados: prevista (por defecto), asistio, ausente.</text>
+<text x='60' y='2362' class='note'>Ensayos: ordinarios o generales. Personajes: principales o secundarios, nombre no único. Duración de escena estimada en minutos. Ensayos y funciones independientes.</text>
+<text x='60' y='2394' class='note'>Se permiten convocatorias y repartos pendientes de completar; un actor puede asumir varios personajes por función y ser también técnico. La totalidad requiere validación adicional en MySQL.</text>
+</svg>
+
+
+
         </div>
-        <p class="mt-3 text-[0.9rem] text-[#64716c]"><strong>Cardinalidades:</strong> 1:1 expresa la identidad entre cada actor o técnico y su participante; cada participante pertenece a uno o ambos subtipos. En las relaciones binarias, 0..N permite ninguna o muchas participaciones. En las ternarias, el número junto a una entidad se interpreta fijando las otras dos: 1 indica como máximo una; N, varias. Cada ocurrencia vincula exactamente una entidad de cada extremo principal; una entidad puede no tener convocatorias ni repartos.</p>
-        <p class="mt-3 text-[0.9rem] text-[#64716c]"><strong>Restricciones documentadas:</strong> toda convocatoria o reparto requiere la capacidad correspondiente. El sustituto es opcional y único por convocatoria artística; debe ser distinto del convocado, estar autorizado para ese personaje y solo se registra si el convocado está ausente. estado_asistencia admite prevista, asistio o ausente. En cada representación, cada personaje tiene un único intérprete y cada técnico desempeña como máximo una especialidad; una especialidad puede tener varios técnicos. Los repartos pueden estar pendientes de completar. Ensayos y representaciones son independientes.</p>
+        <p class="mt-3 text-[0.9rem] text-[#64716c]"><strong>Contraste con la documentación:</strong> el SQL actual solo implementa PARTICIPANTES; este diagrama refleja las quince tablas del modelo relacional documentado. REPARTOS_TECNICOS conserva su PK de tres columnas y su UNIQUE de dos, que impone una sola especialidad por técnico y representación. La especialización total sigue siendo una regla pendiente de garantizar en MySQL. No se modifican el modelo relacional ni el SQL.</p>
       </section>
-      <p class="mb-4 max-w-[760px] text-[#64716c]">El diseño se organiza en tres vistas del mismo modelo: capacidades, planificación de ensayos y reparto de representaciones. Las entidades repetidas son referencias a la misma entidad, no tablas adicionales.</p>
-      <p class="mb-4 max-w-[760px] text-[#64716c]"><strong>Nivel de detalle:</strong> el E/R conceptual describe entidades, relaciones, cardinalidades y especialización, sin detallar su implementación en tablas. Las vistas siguientes muestran el E/R lógico: resuelven las relaciones N:M mediante asociaciones e incluyen PK y FK. No constituyen un diagrama conceptual separado. La sección «Modelo relacional» especifica las tablas y sus referencias, incluidas las claves foráneas compuestas.</p>
-      <div class="min-w-0 overflow-x-auto rounded-[14px] border border-[#dce1d8] bg-[#fffefa] p-3.5 shadow-[0_16px_40px_rgb(34_49_41/0.08)] md:p-6">
-        <p class="mt-3.5 text-[0.9rem] text-[#64716c]"><strong>Lectura:</strong> el número junto a cada caja indica cuántas filas de esa entidad se relacionan con una fila del otro extremo. <strong>1</strong>: exactamente una; <strong>0..N</strong>: ninguna o muchas; <strong>0..1</strong>: ninguna o una. En pantallas pequeñas, desplaza los diagramas horizontalmente.</p>
-        <figure class="m-0 mb-7">
-          <figcaption class="mb-3 font-bold text-[#245c49]">1. Participantes y capacidades</figcaption>
-          <svg class="block h-auto w-full min-w-[960px] font-[Segoe_UI,Arial,sans-serif]" viewBox="0 0 1000 640" role="img" aria-labelledby="capacidades-title capacidades-desc">
-            <title id="capacidades-title">Participantes, subtipos y capacidades</title>
-            <desc id="capacidades-desc">Cada actor y técnico corresponde a un participante. Cada participante pertenece a uno o ambos subtipos. Actores y personajes se relacionan mediante ACTORES_PERSONAJES; técnicos y especialidades mediante TECNICOS_ESPECIALIDADES. Cada capacidad referencia exactamente una entidad de cada extremo y cada entidad puede tener cero o muchas capacidades.</desc>
-            <path class="fill-none stroke-[#bc8540] stroke-[2.5]" d="M350 110 H240 V210 M650 110 H760 V210"></path>
-            <path class="fill-none stroke-[#bc8540] stroke-[2.5]" d="M240 290 V360 M760 290 V360 M240 460 V530 M760 460 V530"></path>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="325" y="100">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="660" y="100">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="250" y="200">0..1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="770" y="200">0..1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="250" y="310">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="770" y="310">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="250" y="350">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="770" y="350">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="250" y="480">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="770" y="480">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="250" y="520">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="770" y="520">1</text>
-            <g transform="translate(350 15)">
-              <rect class="fill-[#fffefa] stroke-[#9cafa2] stroke-2" width="300" height="145" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">PARTICIPANTES</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="55">PK  id_participante</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="80">nombre</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="105">apellido_1 · apellido_2</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="130">movil</text>
-            </g>
-            <text class="fill-[#202c29] text-[14px]" x="500" y="185" text-anchor="middle">Especialización TOTAL y SOLAPADA: actor, técnico o ambos.</text>
-            <g transform="translate(90 210)">
-              <rect class="fill-[#e8f1eb] stroke-[#9cafa2] stroke-2" width="300" height="80" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="30">ACTORES_ACTRICES</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="60">PK, FK  id_participante</text>
-            </g>
-            <g transform="translate(610 210)">
-              <rect class="fill-[#e8f1eb] stroke-[#9cafa2] stroke-2" width="300" height="80" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="30">TECNICOS</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="60">PK, FK  id_participante</text>
-            </g>
-            <g transform="translate(90 360)">
-              <rect class="fill-[#f0e9f6] stroke-[#aa91ba] stroke-2" width="300" height="100" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">ACTORES_PERSONAJES</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="57">PK, FK  id_participante</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="82">PK, FK  id_personaje</text>
-            </g>
-            <g transform="translate(610 360)">
-              <rect class="fill-[#f0e9f6] stroke-[#aa91ba] stroke-2" width="300" height="100" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">TECNICOS_ESPECIALIDADES</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="57">PK, FK  id_participante</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="82">PK, FK  id_especialidad</text>
-            </g>
-            <g transform="translate(90 530)">
-              <rect class="fill-[#fffefa] stroke-[#9cafa2] stroke-2" width="300" height="105" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">PERSONAJES</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="54">PK  id_personaje</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="78">nombre · tipo · descripcion</text>
-            </g>
-            <g transform="translate(610 530)">
-              <rect class="fill-[#fffefa] stroke-[#9cafa2] stroke-2" width="300" height="105" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">ESPECIALIDADES</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="54">PK  id_especialidad</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="78">nombre (UK) · descripcion</text>
-            </g>
-          </svg>
-        </figure>
-        <figure class="m-0 mb-7">
-          <figcaption class="mb-3 font-bold text-[#245c49]">2. Ensayos, convocatorias y escenas</figcaption>
-          <svg class="block h-auto w-full min-w-[960px] font-[Segoe_UI,Arial,sans-serif]" viewBox="0 0 1000 640" role="img" aria-labelledby="ensayos-title ensayos-desc">
-            <title id="ensayos-title">Planificación independiente de los ensayos</title>
-            <desc id="ensayos-desc">ENSAYOS se relaciona de uno a cero o muchas filas con CONVOCATORIAS_ACTORES, CONVOCATORIAS_TECNICOS y ENSAYOS_ESCENAS. Cada convocatoria tiene exactamente un actor y un personaje, o un técnico y una especialidad. CONVOCATORIAS_ACTORES registra estado_asistencia e id_sustituto opcional, con como máximo un sustituto autorizado por convocatoria. Cada fila de ENSAYOS_ESCENAS tiene exactamente una escena. Cada entidad de referencia puede aparecer en cero o muchas asignaciones. No hay relación directa con representaciones.</desc>
-            <path class="fill-none stroke-[#bc8540] stroke-[2.5]" d="M260 230 H300 V90 H380 M260 280 H380 M260 330 H300 V510 H380"></path>
-            <path class="fill-none stroke-[#bc8540] stroke-[2.5]" d="M660 55 L760 45 M660 125 L760 160 M660 275 L760 265 M660 345 L760 380 M660 510 H760"></path>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="270" y="220">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="270" y="270">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="270" y="350">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="338" y="80">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="338" y="270">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="338" y="500">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="670" y="45">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="740" y="35">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="670" y="125">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="740" y="150">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="670" y="265">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="740" y="255">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="670" y="345">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="740" y="370">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="670" y="500">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="740" y="500">1</text>
-            <g transform="translate(20 195)">
-              <rect class="fill-[#fffefa] stroke-[#9cafa2] stroke-2" width="240" height="175" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">ENSAYOS</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="55">PK  id_ensayo</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="82">fecha · hora</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="109">tipo (ordinario/general)</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="136">lugar · observaciones</text>
-            </g>
-            <g transform="translate(380 20)">
-              <rect class="fill-[#f0e9f6] stroke-[#aa91ba] stroke-2" width="280" height="205" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">CONVOCATORIAS_ACTORES</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="55">PK, FK  id_ensayo</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="80">PK, FK  id_participante</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="105">PK, FK  id_personaje</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="130">observaciones</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="155">estado_asistencia</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="180">id_sustituto (FK+, NULL)</text>
-            </g>
-            <g transform="translate(380 240)">
-              <rect class="fill-[#f0e9f6] stroke-[#aa91ba] stroke-2" width="280" height="150" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">CONVOCATORIAS_TECNICOS</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="55">PK, FK  id_ensayo</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="80">PK, FK  id_participante</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="105">PK, FK  id_especialidad</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="132">observaciones</text>
-            </g>
-            <g transform="translate(380 460)">
-              <rect class="fill-[#f0e9f6] stroke-[#aa91ba] stroke-2" width="280" height="100" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">ENSAYOS_ESCENAS</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="56">PK, FK  id_ensayo</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="82">PK, FK  id_escena</text>
-            </g>
-            <g transform="translate(760 10)">
-              <rect class="fill-[#e8f1eb] stroke-[#9cafa2] stroke-2" width="230" height="70" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="12" y="28">ACTORES_ACTRICES</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="55">id_participante</text>
-            </g>
-            <g transform="translate(760 125)">
-              <rect class="fill-[#fffefa] stroke-[#9cafa2] stroke-2" width="230" height="70" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="12" y="28">PERSONAJES</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="55">id_personaje</text>
-            </g>
-            <g transform="translate(760 230)">
-              <rect class="fill-[#e8f1eb] stroke-[#9cafa2] stroke-2" width="230" height="70" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="12" y="28">TECNICOS</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="55">id_participante</text>
-            </g>
-            <g transform="translate(760 345)">
-              <rect class="fill-[#fffefa] stroke-[#9cafa2] stroke-2" width="230" height="70" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="12" y="28">ESPECIALIDADES</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="55">id_especialidad</text>
-            </g>
-            <g transform="translate(760 460)">
-              <rect class="fill-[#fffefa] stroke-[#9cafa2] stroke-2" width="230" height="160" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="12" y="28">ESCENAS</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="12" y="55">PK  id_escena</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="80">numero_escena (UK)</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="105">titulo · descripcion</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="130">duracion_estimada (min)</text>
-            </g>
-          </svg>
-        </figure>
-        <figure class="m-0 mb-7">
-          <figcaption class="mb-3 font-bold text-[#245c49]">3. Representaciones y repartos</figcaption>
-          <svg class="block h-auto w-full min-w-[960px] font-[Segoe_UI,Arial,sans-serif]" viewBox="0 0 1000 560" role="img" aria-labelledby="repartos-title repartos-desc">
-            <title id="repartos-title">Asignaciones de cada representación</title>
-            <desc id="repartos-desc">Una representación tiene cero o muchas asignaciones artísticas y técnicas. Cada reparto referencia exactamente una representación, un actor y un personaje. Cada reparto técnico referencia exactamente una representación, un técnico y una especialidad. La restricción UNIQUE(id_representacion, id_participante) permite como máximo una especialidad técnica por técnico y representación; una misma especialidad puede corresponder a varios técnicos. Una persona puede tener asignaciones artísticas y técnicas simultáneas. Cada actor, personaje, técnico y especialidad puede aparecer en cero o muchas asignaciones.</desc>
-            <path class="fill-none stroke-[#bc8540] stroke-[2.5]" d="M270 235 H310 V100 H380 M270 290 H310 V430 H380"></path>
-            <path class="fill-none stroke-[#bc8540] stroke-[2.5]" d="M660 65 L760 45 M660 135 L760 165 M660 395 L760 375 M660 465 L760 495"></path>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="280" y="225">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="280" y="310">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="338" y="90">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="338" y="420">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="670" y="55">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="740" y="35">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="670" y="135">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="740" y="155">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="670" y="385">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="740" y="365">1</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="670" y="465">0..N</text>
-            <text class="fill-[#245c49] text-[13px] font-bold" x="740" y="485">1</text>
-            <g transform="translate(20 180)">
-              <rect class="fill-[#fffefa] stroke-[#9cafa2] stroke-2" width="250" height="155" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">REPRESENTACIONES</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="55">PK  id_representacion</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="82">fecha · hora</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="109">lugar · observaciones</text>
-            </g>
-            <g transform="translate(380 30)">
-              <rect class="fill-[#f0e9f6] stroke-[#aa91ba] stroke-2" width="280" height="150" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">REPARTOS</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="55">PK, FK  id_representacion</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="80">PK, FK  id_personaje</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="105">FK  id_participante</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="132">observaciones</text>
-            </g>
-            <g transform="translate(380 360)">
-              <rect class="fill-[#f0e9f6] stroke-[#aa91ba] stroke-2" width="280" height="180" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="16" y="28">REPARTOS_TECNICOS</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="55">PK, FK  id_representacion</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="80">PK, FK  id_participante</text>
-              <text class="fill-[#245c49] text-[14px] font-bold" x="16" y="105">PK, FK  id_especialidad</text>
-              <text class="fill-[#202c29] text-[14px]" x="16" y="132">observaciones</text>
-              <text class="fill-[#245c49] text-[11px] font-bold" x="16" y="157">UNIQUE (id_representacion, id_participante)</text>
-            </g>
-            <g transform="translate(760 10)">
-              <rect class="fill-[#e8f1eb] stroke-[#9cafa2] stroke-2" width="230" height="70" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="12" y="28">ACTORES_ACTRICES</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="55">id_participante</text>
-            </g>
-            <g transform="translate(760 130)">
-              <rect class="fill-[#fffefa] stroke-[#9cafa2] stroke-2" width="230" height="70" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="12" y="28">PERSONAJES</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="55">id_personaje</text>
-            </g>
-            <g transform="translate(760 340)">
-              <rect class="fill-[#e8f1eb] stroke-[#9cafa2] stroke-2" width="230" height="70" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="12" y="28">TECNICOS</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="55">id_participante</text>
-            </g>
-            <g transform="translate(760 460)">
-              <rect class="fill-[#fffefa] stroke-[#9cafa2] stroke-2" width="230" height="70" rx="10"></rect>
-              <text class="fill-[#245c49] text-[16px] font-bold" x="12" y="28">ESPECIALIDADES</text>
-              <text class="fill-[#202c29] text-[14px]" x="12" y="55">id_especialidad</text>
-            </g>
-          </svg>
-        </figure>
-        <p class="mt-3.5 text-[0.9rem] text-[#64716c]"><strong>PK</strong>: clave primaria; las columnas marcadas PK en una misma caja forman una única clave compuesta. <strong>FK</strong>: clave foránea. <strong>UK</strong>: clave única. Cajas verdes: subtipos; moradas: asociaciones.</p>
-        <p class="mt-3.5 text-[0.9rem] text-[#64716c]"><strong>Regla de capacidades:</strong> las parejas actor–personaje y técnico–especialidad de convocatorias y repartos deben existir en ACTORES_PERSONAJES y TECNICOS_ESPECIALIDADES. Esta condición se expresa mediante FK compuestas en el modelo relacional.</p>
-        <p class="mt-3.5 text-[0.9rem] text-[#64716c]"><strong>Sustituciones en ensayos:</strong> CONVOCATORIAS_ACTORES conserva la convocatoria original y registra estado_asistencia e id_sustituto, que es opcional (0..1 por convocatoria). La FK compuesta (id_sustituto, id_personaje) referencia ACTORES_PERSONAJES y garantiza que el sustituto está autorizado para ese personaje.</p>
-        <p class="mt-3.5 text-[0.9rem] text-[#64716c]"><strong>Reglas teatrales:</strong> un personaje tiene un solo intérprete por representación; un actor puede interpretar varios personajes en la misma función. Cada técnico puede ejercer una sola especialidad en una representación, aunque tenga varias capacidades; una especialidad puede asignarse a varios técnicos. Una misma persona puede tener a la vez un reparto artístico y una asignación técnica. Luces y sonido suelen tener un técnico, pero no se prohíben excepciones. Los ensayos no se vinculan directamente con representaciones y no se registran repeticiones ni orden de intervención.</p>
-      </div>
     </details>
 
     <details class="group mb-3 min-w-0 rounded-[14px] border border-[#dce1d8] bg-[#fffefa] shadow-[0_16px_40px_rgb(34_49_41/0.08)] [&>:not(summary)]:mx-4 [&>:last-child]:mb-4 [&>summary+*]:mt-5 md:[&>:not(summary)]:mx-6 md:[&>:last-child]:mb-6">
