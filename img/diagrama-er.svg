@@ -1,208 +1,207 @@
-<svg xmlns='http://www.w3.org/2000/svg' id='er-integrado' viewBox='0 0 2800 2460' width='2800' height='2460' role='img' aria-labelledby='er-title er-desc' style='display:block;max-width:none;font-family:Segoe UI,Arial,sans-serif'>
-<title id="er-title">Els Pastorets 2026 — diagrama E/R integrado</title><desc id="er-desc">Ocho entidades y siete relaciones corresponden exactamente a las quince tablas documentadas. Especialización total y solapada, capacidades, convocatorias, sustituciones, escenas y repartos. Claves y referencias compuestas al pie.</desc>
-<style>#er-integrado text{text-anchor:middle;fill:#245c49;font-size:19px}#er-integrado .name{font-size:21px;font-weight:700}#er-integrado .relname{font-size:17px;font-weight:700}#er-integrado .small{font-size:17px}#er-integrado .attr{font-size:18px}#er-integrado .key{text-decoration:underline}#er-integrado .entity{fill:#e8f1eb;stroke:#245c49;stroke-width:2}#er-integrado .relation{fill:#f0e9f6;stroke:#aa91ba;stroke-width:2}#er-integrado .attribute{fill:#fffefa;stroke:#9cafa2;stroke-width:1.5}#er-integrado .edge{fill:none;stroke:#bc8540;stroke-width:2}#er-integrado .attribute-edge{fill:none;stroke:#9cafa2;stroke-width:1.4}#er-integrado .constraint{fill:none;stroke:#64716c;stroke-width:2;stroke-dasharray:8 6}#er-integrado .note{text-anchor:start;font-size:19px}#er-integrado .heading{text-anchor:start;font-size:23px;font-weight:700}</style>
-<rect width='2800' height='2460' fill='#fffefa'/>
-<text x='1400' y='42' class='name'>ELS PASTORETS 2026 · E/R conceptual integrado</text>
-<path d='M1396 192 V240 M1404 192 V240 M1400 280 V310 H600 V368 M1400 310 H2200 V368' class='edge'/>
-<circle cx='1400' cy='260' r='20' fill='#fffefa' stroke='#bc8540' stroke-width='2'/>
-<text x='1400' y='266' class=''>o</text>
-<text x='1625' y='258' class='name'>TOTAL y SOLAPADA</text>
-<text x='1625' y='284' class='small'>P = A ∪ T; se permite A ∩ T</text>
-<text x='840' y='340' class='small'>0..1 por subtipo; 1 participante por actor</text>
-<text x='1990' y='340' class='small'>0..1 por subtipo; 1 participante por técnico</text>
-<path d='M600 432 V585 M600 715 V918 M2200 432 V585 M2200 715 V918' class='edge'/>
-<text x='635' y='530' class=''>0..N</text>
-<text x='635' y='850' class=''>0..N</text>
-<text x='2235' y='530' class=''>0..N</text>
-<text x='2235' y='850' class=''>0..N</text>
-<path d='M750 400 H1000 V685 M750 950 H820 V750 H830 M1170 750 H1250' class='edge'/>
-<text x='1000' y='510' class=''>N</text>
-<text x='800' y='830' class=''>N</text>
-<text x='1210' y='733' class=''>N</text>
-<path d='M2050 400 H1800 V685 M2050 950 H1980 V750 H1970 M1630 750 H1550' class='edge'/>
-<text x='1800' y='510' class=''>N</text>
-<text x='2000' y='830' class=''>N</text>
-<text x='1590' y='733' class=''>N</text>
-<path d='M750 417 H780 V620 H860 L900 723.235' class='edge'/>
-<text x='875' y='598' class='small'>sustituto: 0..1 / convocatoria</text>
-<text x='875' y='622' class='small'>actor: 0..N sustituciones</text>
-<path d='M600 432 H380 V1200 H830 M600 982 V1080 H1000 V1135 M1170 1200 H1250' class='edge'/>
-<text x='470' y='1180' class=''>1</text>
-<text x='970' y='1080' class=''>N</text>
-<text x='1210' y='1180' class=''>N</text>
-<path d='M2200 432 H2420 V1200 H1970 M2200 982 V1080 H1800 V1135 M1630 1200 H1550' class='edge'/>
-<text x='2335' y='1180' class=''>N</text>
-<text x='1830' y='1080' class=''>1</text>
-<text x='1590' y='1180' class=''>N</text>
-<g data-connection='ENSAYOS-ENSAYOS_ESCENAS' data-from='ENSAYOS' data-to='ENSAYOS_ESCENAS'>
-<title>ENSAYOS conecta exclusivamente con ENSAYOS_ESCENAS; el puente cruza sin conectar el reparto.</title>
-<path d='M1400 782 V810 H1210 V1188 Q1234 1200 1210 1212 V1450 H1230' fill='none' stroke='#fffefa' stroke-width='10'/>
-<path d='M1400 782 V810 H1210 V1188 Q1234 1200 1210 1212 V1450 H1230' class='edge'/>
-</g>
-<g data-connection='ENSAYOS_ESCENAS-ESCENAS' data-from='ENSAYOS_ESCENAS' data-to='ESCENAS'>
-<path d='M1400 1515 V1618' class='edge'/>
-</g>
-<text x='1160' y='1380' class=''>0..N</text>
-<text x='1435' y='1580' class=''>0..N</text>
-<g data-entity='PARTICIPANTES'><rect x='1250' y='128' width='300' height='64' class='entity'/>
-<text x='1400' y='166' class='name'>PARTICIPANTES</text>
-</g>
-<g data-entity='ACTORES_ACTRICES'><rect x='450' y='368' width='300' height='64' class='entity'/>
-<text x='600' y='406' class='name'>ACTORES_ACTRICES</text>
-</g>
-<g data-entity='TECNICOS'><rect x='2050' y='368' width='300' height='64' class='entity'/>
-<text x='2200' y='406' class='name'>TECNICOS</text>
-</g>
-<g data-entity='PERSONAJES'><rect x='450' y='918' width='300' height='64' class='entity'/>
-<text x='600' y='956' class='name'>PERSONAJES</text>
-</g>
-<g data-entity='ESPECIALIDADES'><rect x='2050' y='918' width='300' height='64' class='entity'/>
-<text x='2200' y='956' class='name'>ESPECIALIDADES</text>
-</g>
-<g data-entity='ENSAYOS'><rect x='1250' y='718' width='300' height='64' class='entity'/>
-<text x='1400' y='756' class='name'>ENSAYOS</text>
-</g>
-<g data-entity='REPRESENTACIONES'><rect x='1250' y='1168' width='300' height='64' class='entity'/>
-<text x='1400' y='1206' class='name'>REPRESENTACIONES</text>
-</g>
-<g data-entity='ESCENAS'><rect x='1250' y='1618' width='300' height='64' class='entity'/>
-<text x='1400' y='1656' class='name'>ESCENAS</text>
-</g>
-<g data-relation='ACTORES_PERSONAJES'><polygon points='600,585 770,650 600,715 430,650' class='relation'/>
-<text x='600' y='647' class='relname'>ACTORES_PERSONAJES</text>
-<text x='600' y='672' class='small'>puede interpretar</text>
-</g>
-<g data-relation='TECNICOS_ESPECIALIDADES'><polygon points='2200,585 2370,650 2200,715 2030,650' class='relation'/>
-<text x='2200' y='647' class='relname'>TECNICOS_ESPECIALIDADES</text>
-<text x='2200' y='672' class='small'>puede desempeñar</text>
-</g>
-<g data-relation='CONVOCATORIAS_ACTORES'><polygon points='1000,685 1170,750 1000,815 830,750' class='relation'/>
-<text x='1000' y='747' class='relname'>CONVOCATORIAS_ACTORES</text>
-<text x='1000' y='772' class='small'>convocado para</text>
-</g>
-<g data-relation='CONVOCATORIAS_TECNICOS'><polygon points='1800,685 1970,750 1800,815 1630,750' class='relation'/>
-<text x='1800' y='747' class='relname'>CONVOCATORIAS_TECNICOS</text>
-<text x='1800' y='772' class='small'>convocado para</text>
-</g>
-<g data-relation='REPARTOS'><polygon points='1000,1135 1170,1200 1000,1265 830,1200' class='relation'/>
-<text x='1000' y='1197' class='relname'>REPARTOS</text>
-<text x='1000' y='1222' class='small'>interpreta en</text>
-</g>
-<g data-relation='REPARTOS_TECNICOS'><polygon points='1800,1135 1970,1200 1800,1265 1630,1200' class='relation'/>
-<text x='1800' y='1197' class='relname'>REPARTOS_TECNICOS</text>
-<text x='1800' y='1222' class='small'>desempeña en</text>
-</g>
-<g data-relation='ENSAYOS_ESCENAS'><polygon points='1400,1385 1570,1450 1400,1515 1230,1450' class='relation'/>
-<text x='1400' y='1447' class='relname'>ENSAYOS_ESCENAS</text>
-<text x='1400' y='1472' class='small'>incluye · sin repeticiones</text>
-</g>
-<path d='M1400 128 L880 90' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 128 L880 90' class='attribute-edge'/>
-<ellipse cx='880' cy='90' rx='117' ry='23' class='attribute'/>
-<text x='880' y='95' class='attr key'>id_participante</text>
-<path d='M1400 128 L1140 90' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 128 L1140 90' class='attribute-edge'/>
-<ellipse cx='1140' cy='90' rx='117' ry='23' class='attribute'/>
-<text x='1140' y='95' class='attr'>nombre</text>
-<path d='M1400 128 L1400 90' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 128 L1400 90' class='attribute-edge'/>
-<ellipse cx='1400' cy='90' rx='117' ry='23' class='attribute'/>
-<text x='1400' y='95' class='attr'>apellido_1</text>
-<path d='M1400 128 L1660 90' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 128 L1660 90' class='attribute-edge'/>
-<ellipse cx='1660' cy='90' rx='117' ry='23' class='attribute'/>
-<text x='1660' y='95' class='attr'>apellido_2</text>
-<path d='M1400 128 L1920 90' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 128 L1920 90' class='attribute-edge'/>
-<ellipse cx='1920' cy='90' rx='117' ry='23' class='attribute'/>
-<text x='1920' y='95' class='attr'>movil</text>
-<text x='600' y='462' class='small'>PK/FK heredada: id_participante</text>
-<text x='2200' y='462' class='small'>PK/FK heredada: id_participante</text>
-<path d='M450 950 L220 850' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M450 950 L220 850' class='attribute-edge'/>
-<ellipse cx='220' cy='850' rx='117' ry='23' class='attribute'/>
-<text x='220' y='855' class='attr key'>id_personaje</text>
-<path d='M450 950 L220 915' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M450 950 L220 915' class='attribute-edge'/>
-<ellipse cx='220' cy='915' rx='117' ry='23' class='attribute'/>
-<text x='220' y='920' class='attr'>nombre</text>
-<path d='M450 950 L220 980' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M450 950 L220 980' class='attribute-edge'/>
-<ellipse cx='220' cy='980' rx='117' ry='23' class='attribute'/>
-<text x='220' y='985' class='attr'>tipo</text>
-<path d='M450 950 L220 1045' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M450 950 L220 1045' class='attribute-edge'/>
-<ellipse cx='220' cy='1045' rx='117' ry='23' class='attribute'/>
-<text x='220' y='1050' class='attr'>descripcion</text>
-<path d='M2350 950 L2580 880' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M2350 950 L2580 880' class='attribute-edge'/>
-<ellipse cx='2580' cy='880' rx='117' ry='23' class='attribute'/>
-<text x='2580' y='885' class='attr key'>id_especialidad</text>
-<path d='M2350 950 L2580 945' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M2350 950 L2580 945' class='attribute-edge'/>
-<ellipse cx='2580' cy='945' rx='117' ry='23' class='attribute'/>
-<text x='2580' y='950' class='attr'>nombre [UK]</text>
-<path d='M2350 950 L2580 1010' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M2350 950 L2580 1010' class='attribute-edge'/>
-<ellipse cx='2580' cy='1010' rx='117' ry='23' class='attribute'/>
-<text x='2580' y='1015' class='attr'>descripcion</text>
-<path d='M1400 718 L1280 480' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1280 480' class='attribute-edge'/>
-<ellipse cx='1280' cy='480' rx='117' ry='23' class='attribute'/>
-<text x='1280' y='485' class='attr key'>id_ensayo</text>
-<path d='M1400 718 L1520 480' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1520 480' class='attribute-edge'/>
-<ellipse cx='1520' cy='480' rx='117' ry='23' class='attribute'/>
-<text x='1520' y='485' class='attr'>fecha</text>
-<path d='M1400 718 L1280 545' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1280 545' class='attribute-edge'/>
-<ellipse cx='1280' cy='545' rx='117' ry='23' class='attribute'/>
-<text x='1280' y='550' class='attr'>hora</text>
-<path d='M1400 718 L1520 545' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1520 545' class='attribute-edge'/>
-<ellipse cx='1520' cy='545' rx='117' ry='23' class='attribute'/>
-<text x='1520' y='550' class='attr'>tipo</text>
-<path d='M1400 718 L1280 610' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1280 610' class='attribute-edge'/>
-<ellipse cx='1280' cy='610' rx='117' ry='23' class='attribute'/>
-<text x='1280' y='615' class='attr'>lugar</text>
-<path d='M1400 718 L1520 610' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 718 L1520 610' class='attribute-edge'/>
-<ellipse cx='1520' cy='610' rx='117' ry='23' class='attribute'/>
-<text x='1520' y='615' class='attr'>observaciones</text>
-<path d='M1400 1168 L1340 950' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1168 L1340 950' class='attribute-edge'/><ellipse cx='1340' cy='950' rx='117' ry='23' class='attribute'/><text x='1340' y='955' class='attr key'>id_representacion</text>
-<path d='M1400 1168 L1580 950' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1168 L1580 950' class='attribute-edge'/><ellipse cx='1580' cy='950' rx='117' ry='23' class='attribute'/><text x='1580' y='955' class='attr'>fecha</text>
-<path d='M1400 1168 L1340 1015' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1168 L1340 1015' class='attribute-edge'/><ellipse cx='1340' cy='1015' rx='117' ry='23' class='attribute'/><text x='1340' y='1020' class='attr'>hora</text>
-<path d='M1400 1168 L1580 1015' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1168 L1580 1015' class='attribute-edge'/><ellipse cx='1580' cy='1015' rx='117' ry='23' class='attribute'/><text x='1580' y='1020' class='attr'>lugar</text>
-<path d='M1400 1168 L1340 1080' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1168 L1340 1080' class='attribute-edge'/><ellipse cx='1340' cy='1080' rx='117' ry='23' class='attribute'/><text x='1340' y='1085' class='attr'>observaciones</text>
-<path d='M1400 1682 L880 1740' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1682 L880 1740' class='attribute-edge'/>
-<ellipse cx='880' cy='1740' rx='117' ry='23' class='attribute'/>
-<text x='880' y='1745' class='attr key'>id_escena</text>
-<path d='M1400 1682 L1140 1740' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1682 L1140 1740' class='attribute-edge'/>
-<ellipse cx='1140' cy='1740' rx='117' ry='23' class='attribute'/>
-<text x='1140' y='1745' class='attr'>numero_escena [UK]</text>
-<path d='M1400 1682 L1400 1740' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1682 L1400 1740' class='attribute-edge'/>
-<ellipse cx='1400' cy='1740' rx='117' ry='23' class='attribute'/>
-<text x='1400' y='1745' class='attr'>titulo</text>
-<path d='M1400 1682 L1660 1740' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1682 L1660 1740' class='attribute-edge'/>
-<ellipse cx='1660' cy='1740' rx='117' ry='23' class='attribute'/>
-<text x='1660' y='1745' class='attr'>descripcion</text>
-<path d='M1400 1682 L1920 1740' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1400 1682 L1920 1740' class='attribute-edge'/>
-<ellipse cx='1920' cy='1740' rx='117' ry='23' class='attribute'/>
-<text x='1920' y='1745' class='attr'>duracion_estimada</text>
-<path d='M1000 815 L930 865' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1000 815 L930 865' class='attribute-edge'/>
-<ellipse cx='930' cy='865' rx='117' ry='23' class='attribute'/>
-<text x='930' y='870' class='attr'>observaciones</text>
-<path d='M1000 815 L1080 920' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1000 815 L1080 920' class='attribute-edge'/>
-<ellipse cx='1080' cy='920' rx='117' ry='23' class='attribute'/>
-<text x='1080' y='925' class='attr'>estado_asistencia</text>
-<path d='M1800 815 L1800 865' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1800 815 L1800 865' class='attribute-edge'/>
-<ellipse cx='1800' cy='865' rx='117' ry='23' class='attribute'/>
-<text x='1800' y='870' class='attr'>observaciones</text>
-<path d='M1000 1265 L1000 1310' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1000 1265 L1000 1310' class='attribute-edge'/>
-<ellipse cx='1000' cy='1310' rx='117' ry='23' class='attribute'/>
-<text x='1000' y='1315' class='attr'>observaciones</text>
-<path d='M1800 1265 L1800 1310' fill='none' stroke='#fffefa' stroke-width='7'/><path d='M1800 1265 L1800 1310' class='attribute-edge'/>
-<ellipse cx='1800' cy='1310' rx='117' ry='23' class='attribute'/>
-<text x='1800' y='1315' class='attr'>observaciones</text>
-<text x='1400' y='1810' class='small'>Rectángulo = entidad · Rombo = relación (tabla asociativa) · Elipse = atributo · Subrayado = identificador · UK = único</text>
-<text x='1400' y='1840' class='small'>Binarias: mínimo..máximo por entidad. Ternarias: máximo junto al extremo fijando los otros dos; participación individual 0..N.</text>
-<text x='1400' y='1870' class='small'>Cada ocurrencia ternaria une exactamente uno de cada extremo principal. Puente curvo con separación blanca: cruce sin conexión. Las restricciones de capacidad se detallan al pie.</text>
-<text x='60' y='1920' class='heading'>CLAVES Y REFERENCIAS · correspondencia exacta con las 15 tablas</text>
-<text x='60' y='1955' class='note'>PARTICIPANTES: PK(id_participante). ACTORES_ACTRICES y TECNICOS: PK/FK(id_participante) → PARTICIPANTES.</text>
-<text x='60' y='1986' class='note'>PERSONAJES: PK(id_personaje). ESPECIALIDADES: PK(id_especialidad), UK(nombre). ESCENAS: PK(id_escena), UK(numero_escena).</text>
-<text x='60' y='2017' class='note'>ENSAYOS: PK(id_ensayo). REPRESENTACIONES: PK(id_representacion). Los subtipos heredan los datos personales; no se duplican.</text>
-<text x='60' y='2048' class='note'>ACTORES_PERSONAJES: PK(id_participante, id_personaje); FK a ACTORES_ACTRICES y PERSONAJES. TECNICOS_ESPECIALIDADES: PK(id_participante, id_especialidad); FK a TECNICOS y ESPECIALIDADES.</text>
-<text x='60' y='2079' class='note'>ENSAYOS_ESCENAS: PK(id_ensayo, id_escena); FK solo a ENSAYOS y ESCENAS, nunca a REPRESENTACIONES. CONVOCATORIAS_ACTORES: PK(id_ensayo, id_participante, id_personaje); FK(id_ensayo) → ENSAYOS.</text>
-<text x='60' y='2110' class='note'>CONVOCATORIAS_ACTORES: FK(id_participante, id_personaje) → ACTORES_PERSONAJES; FK opcional(id_sustituto, id_personaje) → ACTORES_PERSONAJES. id_sustituto implementa el rol sustituto.</text>
-<text x='60' y='2141' class='note'>CONVOCATORIAS_TECNICOS: PK(id_ensayo, id_participante, id_especialidad); FK(id_ensayo) → ENSAYOS; FK(id_participante, id_especialidad) → TECNICOS_ESPECIALIDADES.</text>
-<text x='60' y='2172' class='note'>REPARTOS: PK(id_representacion, id_personaje); FK(id_representacion) → REPRESENTACIONES; FK(id_participante, id_personaje) → ACTORES_PERSONAJES.</text>
-<text x='60' y='2203' class='note'>REPARTOS_TECNICOS: PK(id_representacion, id_participante, id_especialidad), UK(id_representacion, id_participante); FK(id_representacion) → REPRESENTACIONES;</text>
-<text x='60' y='2234' class='note'>FK(id_participante, id_especialidad) → TECNICOS_ESPECIALIDADES. La UK limita a una especialidad por técnico y función; varios técnicos pueden cubrir la misma especialidad.</text>
-<text x='60' y='2295' class='heading'>RESTRICCIONES DE NEGOCIO</text>
-<text x='60' y='2330' class='note'>Sustituto: NULL o un actor distinto del convocado, autorizado para el mismo personaje; solo si estado_asistencia = ausente. Estados: prevista (por defecto), asistio, ausente.</text>
-<text x='60' y='2362' class='note'>Ensayos: ordinarios o generales. Personajes: principales o secundarios, nombre no único. Duración de escena estimada en minutos. Ensayos y funciones independientes.</text>
-<text x='60' y='2394' class='note'>Se permiten convocatorias y repartos pendientes de completar; un actor puede asumir varios personajes por función y ser también técnico. La totalidad requiere validación adicional en MySQL.</text>
+<svg xmlns="http://www.w3.org/2000/svg" id="er-integrado" viewBox="0 0 3560 3000" width="3560" height="3000" role="img" aria-labelledby="er-title er-desc">
+<title id="er-title">Els Pastorets 2026 · Diagrama Entidad-Relación lógico</title>
+<desc id="er-desc">Un único diagrama de Chen conectado, con ocho entidades dibujadas una vez, once relaciones, atributos, cardinalidades y especialización total y solapada.</desc>
+<style>
+#er-integrado { font-family: Segoe UI, Arial, sans-serif; }
+text { text-anchor: middle; fill: #245c49; }
+.title { font-size: 45px; font-weight: 700; }
+.heading { font-size: 27px; font-weight: 700; text-anchor: start; }
+.name { font-size: 22px; font-weight: 700; }
+.relname { font-size: 17px; font-weight: 700; }
+.small, .attr, .note { font-size: 20px; }
+.caption { font-size: 25px; }
+.note { text-anchor: start; }
+.small, .caption { fill: #64716c; }
+.key { text-decoration: underline; }
+.panel { fill: #f5f4ee; stroke: #dce1d8; stroke-width: 1.5; }
+.entity { fill: #e8f1eb; stroke: #245c49; stroke-width: 2; }
+.relation { fill: #f0e9f6; stroke: #aa91ba; stroke-width: 2; }
+.attribute { fill: #fffefa; stroke: #9cafa2; stroke-width: 1.5; }
+.edge { fill: none; stroke: #bc8540; stroke-width: 3; }
+.attribute-edge { fill: none; stroke: #9cafa2; stroke-width: 2; }
+.bridge { fill: none; stroke: #fffefa; stroke-width: 13; }
+.cardinality { font-size: 17px; font-weight: 600; fill: #64716c; stroke: #fffefa; stroke-width: 5; paint-order: stroke; }
+</style>
+<rect width="3560" height="3000" fill="#fffefa"/>
+<text x="1780" y="82" class="title">Els Pastorets 2026 · Diagrama E/R lógico</text>
+<text x="1780" y="122" class="caption">8 entidades · 11 relaciones · 19 tablas operativas</text>
+<text x="1780" y="158" class="caption">Rectángulo: entidad · Rombo: relación · Elipse: atributo · Subrayado: identificador · UK: unicidad</text>
+<path class="edge" d="M2600.0 1798.0 L2600.0 1383.0"/>
+<path class="edge" d="M2610.0 1798.0 L2610.0 1383.0"/>
+<path class="edge" d="M2582.0 1360.0 L2153.0 1360.0"/>
+<path class="edge" d="M2587.3 1345.3 L2077.5 922.0"/>
+<path class="edge" d="M2012.5 1387.0 L1524.5 1792.2"/>
+<path class="edge" d="M1033.0 1825.0 L1354.0 1825.0"/>
+<path class="edge" d="M2153.0 895.0 L2462.4 895.0"/>
+<path class="edge" d="M2605.0 457.0 L2605.0 848.0"/>
+<path class="edge" d="M1377.0 895.0 L1056.0 895.0"/>
+<path class="edge" d="M473.0 895.0 L794.0 895.0"/>
+<path class="edge" d="M365.0 922.0 L365.0 1313.0"/>
+<path class="edge" d="M892.5 1798.0 L404.5 1392.8"/>
+<path class="edge" d="M925.0 1852.0 L925.0 2290.0"/>
+<path class="edge" d="M925.0 2290.0 L544.8 2290.0"/>
+<path class="edge" d="M365.0 2243.0 L365.0 1825.0"/>
+<path class="edge" d="M365.0 1825.0 L817.0 1825.0"/>
+<path class="edge" d="M925.0 1798.0 L925.0 1407.0"/>
+<path class="edge" d="M1452.5 922.0 L964.5 1327.2"/>
+<path class="edge" d="M1937.0 1360.0 L1616.0 1360.0"/>
+<path class="edge" d="M957.5 1798.0 L1445.5 1392.8"/>
+<path class="edge" d="M1485.0 922.0 L1485.0 1313.0"/>
+<path class="edge" d="M2045.0 868.0 L2045.0 477.0"/>
+<path class="edge" d="M2497.0 430.0 L2181.4 430.0"/>
+<path class="edge" d="M1517.5 868.0 L2005.0 463.2"/>
+<path class="edge" d="M2497.0 1825.0 L2249.6 1825.0"/>
+<path class="edge" d="M2572.5 2263.0 L2089.3 1861.8"/>
+<path class="edge" d="M2028.7 1387.0 L1508.3 2251.3"/>
+<path class="edge" d="M957.5 1852.0 L1445.5 2257.2"/>
+<path class="edge" d="M2497.0 2290.0 L1616.0 2290.0"/>
+<path class="edge" d="M2110.0 922.0 L3104.3 1334.8"/>
+<path class="edge" d="M2621.3 457.0 L3141.7 1321.3"/>
+<path class="edge" d="M2621.3 2263.0 L3141.7 1398.7"/>
+<path class="bridge" d="M1501 1160 Q1485 1139 1469 1160"/>
+<path class="edge" d="M1937 1344 L1868 1160 H1501 Q1485 1139 1469 1160 H1258 L1004 1341.3"/>
+<path class="attribute-edge" d="M903.9 1852.0 L841.9 1931.4"/>
+<path class="attribute-edge" d="M1486.6 1778.6 L1489.9 1685.1"/>
+<path class="attribute-edge" d="M2618.2 1852.0 L2665.4 1948.9"/>
+<path class="attribute-edge" d="M1033.0 1809.8 L1079.2 1803.3"/>
+<path class="attribute-edge" d="M1517.0 1395.5 L1574.3 1459.2"/>
+<path class="attribute-edge" d="M2598.3 403.0 L2571.3 294.7"/>
+<path class="attribute-edge" d="M2058.2 1387.0 L2105.4 1483.9"/>
+<path class="attribute-edge" d="M1441.7 1328.5 L1382.4 1285.4"/>
+<path class="attribute-edge" d="M2618.2 2317.0 L2665.4 2413.9"/>
+<path class="attribute-edge" d="M2602.2 2263.0 L2590.4 2150.9"/>
+<path class="attribute-edge" d="M2665.6 2317.0 L2711.4 2337.4"/>
+<path class="attribute-edge" d="M2567.8 1852.0 L2501.8 1900.0"/>
+<path class="attribute-edge" d="M2648.2 1798.0 L2710.7 1759.0"/>
+<path class="attribute-edge" d="M2554.2 457.0 L2498.2 486.8"/>
+<path class="attribute-edge" d="M2567.8 2317.0 L2501.8 2365.0"/>
+<path class="attribute-edge" d="M2064.6 389.8 L2105.4 306.1"/>
+<path class="attribute-edge" d="M2567.8 403.0 L2501.8 355.0"/>
+<path class="attribute-edge" d="M1474.2 2333.1 L1451.3 2425.3"/>
+<path class="attribute-edge" d="M1509.3 922.0 L1574.4 994.3"/>
+<path class="attribute-edge" d="M334.5 2329.0 L281.9 2396.4"/>
+<path class="attribute-edge" d="M1482.2 868.0 L1470.4 755.9"/>
+<path class="attribute-edge" d="M1532.8 1330.1 L1590.7 1294.0"/>
+<path class="attribute-edge" d="M1434.2 868.0 L1378.2 838.2"/>
+<path class="attribute-edge" d="M850.8 1852.0 L788.1 1874.8"/>
+<path class="attribute-edge" d="M1593.0 879.8 L1639.2 873.3"/>
+<path class="attribute-edge" d="M2583.9 1798.0 L2521.9 1718.6"/>
+<path class="attribute-edge" d="M2080.1 1786.1 L2134.4 1725.7"/>
+<path class="attribute-edge" d="M2665.6 2263.0 L2743.3 2228.4"/>
+<path class="attribute-edge" d="M1593.0 910.2 L1639.2 916.7"/>
+<path class="attribute-edge" d="M2530.8 1798.0 L2469.4 1775.7"/>
+<path class="attribute-edge" d="M3212.8 1389.9 L3270.7 1426.0"/>
+<path class="attribute-edge" d="M408.2 868.0 L469.9 829.4"/>
+<path class="attribute-edge" d="M365.9 868.0 L369.9 755.1"/>
+<path class="attribute-edge" d="M327.8 868.0 L261.8 820.0"/>
+<path class="attribute-edge" d="M2077.2 868.0 L2144.4 811.6"/>
+<path class="attribute-edge" d="M1377.0 918.0 L1323.5 929.3"/>
+<path class="attribute-edge" d="M389.3 922.0 L454.4 994.3"/>
+<path class="attribute-edge" d="M327.8 922.0 L261.8 970.0"/>
+<text x="1755.3" y="1558.8" class="cardinality">0..N</text>
+<text x="1187.1" y="1854" class="cardinality">0..N</text>
+<text x="2301.5" y="924" class="cardinality">0..N</text>
+<text x="2569" y="649.7" class="cardinality">0..N</text>
+<text x="1222.9" y="876" class="cardinality">0..N</text>
+<text x="627.1" y="924" class="cardinality">0..N</text>
+<text x="329" y="1114.7" class="cardinality">0..N</text>
+<text x="681.3" y="1580.8" class="cardinality">0..N</text>
+<text x="1760" y="1141" class="cardinality">N</text>
+<text x="949" y="1615.3" class="cardinality">N</text>
+<text x="1202.9" y="1103" class="cardinality">N</text>
+<text x="1782.9" y="1341" class="cardinality">N</text>
+<text x="1207.1" y="1627" class="cardinality">N</text>
+<text x="1461" y="1114.7" class="cardinality">N</text>
+<text x="2069" y="685.3" class="cardinality">N</text>
+<text x="2345.5" y="411" class="cardinality">N</text>
+<text x="1766.8" y="697.2" class="cardinality">N</text>
+<text x="2378.2" y="1806" class="cardinality">0..N</text>
+<text x="2363.6" y="2047.7" class="cardinality">0..N</text>
+<text x="1758.4" y="1794.5" class="cardinality">1</text>
+<text x="1176.4" y="2070" class="cardinality">N</text>
+<text x="2074.1" y="2271" class="cardinality">N</text>
+<text x="2578.1" y="1147.3" class="cardinality">N</text>
+<text x="2850.5" y="889.3" class="cardinality">1</text>
+<text x="2891.6" y="1865.5" class="cardinality">N</text>
+<text x="2376.1" y="1341" class="cardinality">0..1</text>
+<text x="2365.6" y="1119.4" class="cardinality">0..1</text>
+<text x="901" y="2053.2" class="cardinality">0..N · rol 1</text>
+<text x="656.2" y="1806" class="cardinality">0..N · rol 2</text>
+<g data-entity="PARTICIPANTES"><rect class="entity" x="2497" y="1798" width="216" height="54"/><text x="2605" y="1832" class="name">PARTICIPANTES</text></g>
+<g data-entity="ACTORES_ACTRICES"><rect class="entity" x="1937" y="1333" width="216" height="54"/><text x="2045" y="1367" class="name">ACTORES_ACTRICES</text></g>
+<g data-entity="TECNICOS"><rect class="entity" x="1937" y="868" width="216" height="54"/><text x="2045" y="902" class="name">TECNICOS</text></g>
+<g data-entity="PERSONAJES"><rect class="entity" x="817" y="1798" width="216" height="54"/><text x="925" y="1832" class="name">PERSONAJES</text></g>
+<g data-entity="ESPECIALIDADES"><rect class="entity" x="2497" y="403" width="216" height="54"/><text x="2605" y="437" class="name">ESPECIALIDADES</text></g>
+<g data-entity="ESCENAS"><rect class="entity" x="257" y="868" width="216" height="54"/><text x="365" y="902" class="name">ESCENAS</text></g>
+<g data-entity="ENSAYOS"><rect class="entity" x="1377" y="868" width="216" height="54"/><text x="1485" y="902" class="name">ENSAYOS</text></g>
+<g data-entity="REPRESENTACIONES"><rect class="entity" x="2497" y="2263" width="216" height="54"/><text x="2605" y="2297" class="name">REPRESENTACIONES</text></g>
+<g data-specialization="PARTICIPANTES"><circle class="attribute" cx="2605" cy="1360" r="23"/><text x="2605" y="1366" class="name">o</text></g>
+<g data-relation="ACTORES_PERSONAJES"><polygon class="relation" points="1485,1778 1616,1825 1485,1872 1354,1825"/><text x="1485" y="1831" class="relname">ACTORES_PERSONAJES</text></g>
+<g data-relation="TECNICOS_ESPECIALIDADES"><polygon class="relation" points="2605,848 2747.6,895 2605,942 2462.4,895"/><text x="2605" y="901" class="relname">TECNICOS_ESPECIALIDADES</text></g>
+<g data-relation="ENSAYOS_ESCENAS"><polygon class="relation" points="925,848 1056,895 925,942 794,895"/><text x="925" y="901" class="relname">ENSAYOS_ESCENAS</text></g>
+<g data-relation="ESCENAS_PERSONAJES"><polygon class="relation" points="365,1313 496,1360 365,1407 234,1360"/><text x="365" y="1366" class="relname">ESCENAS_PERSONAJES</text></g>
+<g data-relation="INCOMPATIBILIDADES_PERSONAJES"><polygon class="relation" points="365,2243 544.8,2290 365,2337 185.2,2290"/><text x="365" y="2296" class="relname">INCOMPATIBILIDADES_PERSONAJES</text></g>
+<g data-relation="PREFERENCIAS_ENSAYOS"><polygon class="relation" points="925,1313 1056,1360 925,1407 794,1360"/><text x="925" y="1366" class="relname">PREFERENCIAS_ENSAYOS</text></g>
+<g data-relation="CONVOCATORIAS_ACTORES"><polygon class="relation" points="1485,1313 1616,1360 1485,1407 1354,1360"/><text x="1485" y="1366" class="relname">CONVOCATORIAS_ACTORES</text></g>
+<g data-relation="CONVOCATORIAS_TECNICOS"><polygon class="relation" points="2045,383 2181.4,430 2045,477 1908.6,430"/><text x="2045" y="436" class="relname">CONVOCATORIAS_TECNICOS</text></g>
+<g data-relation="DISPONIBILIDADES_REPRESENTACIONES"><polygon class="relation" points="2045,1778 2249.6,1825 2045,1872 1840.4,1825"/><text x="2045" y="1831" class="relname">DISPONIBILIDADES_REPRESENTACIONES</text></g>
+<g data-relation="REPARTOS"><polygon class="relation" points="1485,2243 1616,2290 1485,2337 1354,2290"/><text x="1485" y="2296" class="relname">REPARTOS</text></g>
+<g data-relation="REPARTOS_TECNICOS"><polygon class="relation" points="3165,1313 3296,1360 3165,1407 3034,1360"/><text x="3165" y="1366" class="relname">REPARTOS_TECNICOS</text></g>
+<g data-owner="PERSONAJES" data-attribute="id_personaje"><ellipse class="attribute" cx="826.5" cy="1951.1" rx="86" ry="20"/><text x="826.5" y="1957.1" class="attr key">id_personaje</text></g>
+<g data-owner="ACTORES_PERSONAJES" data-attribute="experiencia"><ellipse class="attribute" cx="1490.6" cy="1665.1" rx="116.8" ry="20"/><text x="1490.6" y="1671.1" class="attr">experiencia · 0 / 1</text></g>
+<g data-owner="PARTICIPANTES" data-attribute="nombre"><ellipse class="attribute" cx="2675.1" cy="1968.8" rx="86" ry="20"/><text x="2675.1" y="1974.8" class="attr">nombre</text></g>
+<g data-owner="PERSONAJES" data-attribute="descripcion"><ellipse class="attribute" cx="1152.8" cy="1793.0" rx="86" ry="20"/><text x="1152.8" y="1799.0" class="attr">descripcion</text></g>
+<g data-owner="CONVOCATORIAS_ACTORES" data-attribute="estado_asistencia"><ellipse class="attribute" cx="1592.1" cy="1478.9" rx="106.4" ry="20"/><text x="1592.1" y="1484.9" class="attr">estado_asistencia</text></g>
+<g data-owner="ESPECIALIDADES" data-attribute="id_especialidad"><ellipse class="attribute" cx="2566.3" cy="274.8" rx="96" ry="20"/><text x="2566.3" y="280.8" class="attr key">id_especialidad</text></g>
+<g data-owner="ACTORES_ACTRICES" data-attribute="id_participante"><ellipse class="attribute" cx="2115.1" cy="1503.8" rx="96" ry="20"/><text x="2115.1" y="1509.8" class="attr key">id_participante</text></g>
+<g data-owner="CONVOCATORIAS_ACTORES" data-attribute="id_sustituto"><ellipse class="attribute" cx="1355.6" cy="1266.0" rx="116.8" ry="20"/><text x="1355.6" y="1272.0" class="attr">id_sustituto · 0..1</text></g>
+<g data-owner="REPRESENTACIONES" data-attribute="id_representacion"><ellipse class="attribute" cx="2675.1" cy="2433.8" rx="106.4" ry="20"/><text x="2675.1" y="2439.8" class="attr key">id_representacion</text></g>
+<g data-owner="REPRESENTACIONES" data-attribute="fecha"><ellipse class="attribute" cx="2588.3" cy="2130.9" rx="86" ry="20"/><text x="2588.3" y="2136.9" class="attr">fecha</text></g>
+<g data-owner="REPRESENTACIONES" data-attribute="hora"><ellipse class="attribute" cx="2751.2" cy="2355.1" rx="86" ry="20"/><text x="2751.2" y="2361.1" class="attr">hora</text></g>
+<g data-owner="PARTICIPANTES" data-attribute="apellido_1"><ellipse class="attribute" cx="2475.6" cy="1919.0" rx="86" ry="20"/><text x="2475.6" y="1925.0" class="attr">apellido_1</text></g>
+<g data-owner="PARTICIPANTES" data-attribute="apellido_2"><ellipse class="attribute" cx="2740.7" cy="1740.2" rx="86" ry="20"/><text x="2740.7" y="1746.2" class="attr">apellido_2</text></g>
+<g data-owner="ESPECIALIDADES" data-attribute="nombre"><ellipse class="attribute" cx="2463.7" cy="505.1" rx="86" ry="20"/><text x="2463.7" y="511.1" class="attr">nombre · UK</text></g>
+<g data-owner="REPRESENTACIONES" data-attribute="lugar"><ellipse class="attribute" cx="2475.6" cy="2384.0" rx="86" ry="20"/><text x="2475.6" y="2390.0" class="attr">lugar</text></g>
+<g data-owner="CONVOCATORIAS_TECNICOS" data-attribute="observaciones"><ellipse class="attribute" cx="2115.1" cy="286.2" rx="86" ry="20"/><text x="2115.1" y="292.2" class="attr">observaciones</text></g>
+<g data-owner="ESPECIALIDADES" data-attribute="descripcion"><ellipse class="attribute" cx="2475.6" cy="336.0" rx="86" ry="20"/><text x="2475.6" y="342.0" class="attr">descripcion</text></g>
+<g data-owner="REPARTOS" data-attribute="observaciones"><ellipse class="attribute" cx="1446.3" cy="2445.2" rx="86" ry="20"/><text x="1446.3" y="2451.2" class="attr">observaciones</text></g>
+<g data-owner="ENSAYOS" data-attribute="fecha"><ellipse class="attribute" cx="1592.1" cy="1013.9" rx="86" ry="20"/><text x="1592.1" y="1019.9" class="attr">fecha</text></g>
+<g data-owner="INCOMPATIBILIDADES_PERSONAJES" data-attribute="motivo"><ellipse class="attribute" cx="266.5" cy="2416.1" rx="86" ry="20"/><text x="266.5" y="2422.1" class="attr">motivo</text></g>
+<g data-owner="ENSAYOS" data-attribute="tipo"><ellipse class="attribute" cx="1468.3" cy="735.9" rx="86" ry="20"/><text x="1468.3" y="741.9" class="attr">tipo</text></g>
+<g data-owner="CONVOCATORIAS_ACTORES" data-attribute="observaciones"><ellipse class="attribute" cx="1620.7" cy="1275.2" rx="86" ry="20"/><text x="1620.7" y="1281.2" class="attr">observaciones</text></g>
+<g data-owner="ENSAYOS" data-attribute="observaciones"><ellipse class="attribute" cx="1343.7" cy="819.9" rx="86" ry="20"/><text x="1343.7" y="825.9" class="attr">observaciones</text></g>
+<g data-owner="PERSONAJES" data-attribute="nombre"><ellipse class="attribute" cx="741.8" cy="1891.7" rx="86" ry="20"/><text x="741.8" y="1897.7" class="attr">nombre · UK</text></g>
+<g data-owner="ENSAYOS" data-attribute="hora"><ellipse class="attribute" cx="1712.8" cy="863.0" rx="86" ry="20"/><text x="1712.8" y="869.0" class="attr">hora</text></g>
+<g data-owner="PARTICIPANTES" data-attribute="movil"><ellipse class="attribute" cx="2506.5" cy="1698.9" rx="86" ry="20"/><text x="2506.5" y="1704.9" class="attr">movil</text></g>
+<g data-owner="DISPONIBILIDADES_REPRESENTACIONES" data-attribute="origen"><ellipse class="attribute" cx="2152.1" cy="1706.1" rx="86" ry="20"/><text x="2152.1" y="1712.1" class="attr">origen</text></g>
+<g data-owner="REPRESENTACIONES" data-attribute="observaciones"><ellipse class="attribute" cx="2783.1" cy="2210.7" rx="86" ry="20"/><text x="2783.1" y="2216.7" class="attr">observaciones</text></g>
+<g data-owner="ENSAYOS" data-attribute="lugar"><ellipse class="attribute" cx="1712.8" cy="927.0" rx="86" ry="20"/><text x="1712.8" y="933.0" class="attr">lugar</text></g>
+<g data-owner="PARTICIPANTES" data-attribute="id_participante"><ellipse class="attribute" cx="2421.8" cy="1758.3" rx="96" ry="20"/><text x="2421.8" y="1764.3" class="attr key">id_participante</text></g>
+<g data-owner="REPARTOS_TECNICOS" data-attribute="observaciones"><ellipse class="attribute" cx="3300.7" cy="1444.8" rx="86" ry="20"/><text x="3300.7" y="1450.8" class="attr">observaciones</text></g>
+<g data-owner="ESCENAS" data-attribute="numero_escena"><ellipse class="attribute" cx="500.7" cy="810.2" rx="111.60000000000001" ry="20"/><text x="500.7" y="816.2" class="attr">numero_escena · UK</text></g>
+<g data-owner="ESCENAS" data-attribute="descripcion"><ellipse class="attribute" cx="370.6" cy="735.1" rx="86" ry="20"/><text x="370.6" y="741.1" class="attr">descripcion</text></g>
+<g data-owner="ESCENAS" data-attribute="acto"><ellipse class="attribute" cx="235.6" cy="801.0" rx="86" ry="20"/><text x="235.6" y="807.0" class="attr">acto · I / II</text></g>
+<g data-owner="TECNICOS" data-attribute="id_participante"><ellipse class="attribute" cx="2167.6" cy="792.2" rx="96" ry="20"/><text x="2167.6" y="798.2" class="attr key">id_participante</text></g>
+<g data-owner="ENSAYOS" data-attribute="id_ensayo"><ellipse class="attribute" cx="1260.0" cy="942.8" rx="86" ry="20"/><text x="1260.0" y="948.8" class="attr key">id_ensayo</text></g>
+<g data-owner="ESCENAS" data-attribute="titulo"><ellipse class="attribute" cx="472.1" cy="1013.9" rx="86" ry="20"/><text x="472.1" y="1019.9" class="attr">titulo</text></g>
+<g data-owner="ESCENAS" data-attribute="id_escena"><ellipse class="attribute" cx="235.6" cy="989.0" rx="86" ry="20"/><text x="235.6" y="995.0" class="attr key">id_escena</text></g>
+<rect class="panel" x="48" y="2550" width="3464" height="400" rx="14"/>
+<text x="74" y="2592" class="heading">Cardinalidades y restricciones estructurales</text>
+<text x="1810" y="2592" class="heading">Reglas de negocio comprobadas al validar los datos</text>
+<text x="74" y="2626" class="note">La línea doble y «o» indican especialización total y solapada. Cada fila de un subtipo corresponde a un participante.</text>
+<text x="74" y="2658" class="note">Binarias: mínimo..máximo por entidad. Ternarias: máximo fijando los otros dos extremos. Cada entidad participa en 0..N ocurrencias.</text>
+<text x="74" y="2690" class="note">El puente entre dos líneas indica un cruce sin conexión.</text>
+<text x="74" y="2722" class="note">ENSAYOS: UK (fecha, hora, lugar). REPRESENTACIONES: UK (fecha, hora).</text>
+<text x="74" y="2754" class="note">PREFERENCIAS_ENSAYOS, CONVOCATORIAS_ACTORES y REPARTOS exigen la pareja de ACTORES_PERSONAJES.</text>
+<text x="74" y="2786" class="note">CONVOCATORIAS_TECNICOS y REPARTOS_TECNICOS exigen la pareja de TECNICOS_ESPECIALIDADES.</text>
+<text x="74" y="2818" class="note">El sustituto debe estar autorizado para el personaje y ser distinto del titular ausente. Estados: prevista, asistio y ausente.</text>
+<text x="74" y="2850" class="note">REPARTOS: PK (id_representacion, id_personaje). REPARTOS_TECNICOS: PK (id_representacion, id_participante).</text>
+<text x="74" y="2882" class="note">DISPONIBILIDADES_REPRESENTACIONES: origen Adaptada o Simulada, para cualquier participante.</text>
+<text x="74" y="2914" class="note">INCOMPATIBILIDADES_PERSONAJES exige id_personaje_1 &lt; id_personaje_2: sin autorreferencias ni parejas invertidas.</text>
+<text x="1810" y="2626" class="note">Las consultas revisan la pertenencia total a los subtipos, las asignaciones incompatibles, la disponibilidad y la cobertura.</text>
+<text x="1810" y="2658" class="note">GETSÉ y SIMEÓ comparten intérprete. Una persona puede asumir distintos personajes en funciones distintas del mismo día.</text>
+<text x="1810" y="2690" class="note">Cobertura técnica por función: dos de vestuario, dos de regiduría, uno de luces y uno de sonido.</text>
+<text x="1810" y="2722" class="note">Una regidora interpreta a SANT GABRIEL y la otra queda libre de asignación artística.</text>
+<text x="1810" y="2754" class="note">La planificación contempla tres ensayos ordinarios y uno general por intérprete, con excepciones justificadas.</text>
+<text x="1810" y="2786" class="note">Los repartos consideran disponibilidad, experiencia por personaje, rotación y oportunidades para nuevos intérpretes.</text>
 </svg>
