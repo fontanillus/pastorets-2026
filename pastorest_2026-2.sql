@@ -3893,15 +3893,15 @@ ORDER BY interprete;
 -- Crear un respaldo actualizado de las convocatorias.
 -- Conservamos el respaldo anterior por seguridad.
 
-CREATE TABLE respaldo_propuesta_convocatorias_v2 AS
-SELECT
-    id_ensayo,
-    fecha,
-    tipo,
-    id_participante,
-    id_personaje,
-    posicion
-FROM propuesta_convocatorias;
+-- CREATE TABLE respaldo_propuesta_convocatorias_v2 AS
+-- SELECT
+--     id_ensayo,
+--     fecha,
+--     tipo,
+--     id_participante,
+--     id_personaje,
+--     posicion
+-- FROM propuesta_convocatorias;
 
 -- Comprobar el total del nuevo respaldo.
 
@@ -8373,7 +8373,7 @@ SELECT
     e.interval_value,
     e.interval_field,
     e.starts,
-    e.last_executed¡
+    e.last_executed
 FROM information_schema.EVENTS AS e
 WHERE e.event_schema = 'pastorets_2026';
 
@@ -8440,7 +8440,7 @@ SHOW CREATE TABLE convocatorias_actores;
 -- Las asignaciones se incorporaron a repartos
 -- después de su validación.
 -- Se conserva como evidencia del desarrollo.
-.-- Se mantiene en el esquema original como evidencia
+-- Se mantiene en el esquema original como evidencia
 -- del proceso de desarrollo y validación.
 -- No forma parte del modelo relacional operativo.
 
