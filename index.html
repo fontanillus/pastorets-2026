@@ -30,6 +30,12 @@
   <nav aria-label="Navegación del proyecto" class="mx-auto w-[calc(100%-28px)] max-w-[1080px] pt-5 md:w-[calc(100%-40px)]">
     <a href="#rubrica-sql" class="inline-block rounded-lg border border-[#245c49] bg-[#fffefa] px-4 py-2 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Cumplimiento de la rúbrica y evidencias SQL</a>
     <a href="#consultas-presentacion" class="inline-block rounded-lg border border-[#245c49] bg-[#fffefa] px-4 py-2 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]">15 consultas para la presentación</a>
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      <a href="#seguridad-usuarios" class="w-full font-bold text-[#245c49] hover:underline">Gestión de usuarios, roles y seguridad</a>
+      <a href="#sql-usuarios_roles" class="min-w-0 rounded-lg border border-[#245c49] bg-[#fffefa] px-3 py-2 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540] [overflow-wrap:anywhere]">usuarios_roles.sql</a>
+      <a href="#sql-usuario_pastorets" class="min-w-0 rounded-lg border border-[#245c49] bg-[#fffefa] px-3 py-2 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540] [overflow-wrap:anywhere]">usuario_pastorets.sql</a>
+      <a href="#sql-administrador_pastorets" class="min-w-0 rounded-lg border border-[#245c49] bg-[#fffefa] px-3 py-2 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540] [overflow-wrap:anywhere]">administrador_pastorets.sql</a>
+    </div>
   </nav>
 
   <main class="mx-auto w-[calc(100%-28px)] max-w-[1080px] min-w-0 pt-8 pb-[72px] md:w-[calc(100%-40px)] md:pt-11">
@@ -2515,18 +2521,19 @@ ORDER BY
       <details id="seguridad-usuarios" class="my-4 min-w-0 rounded-xl border border-[#dce1d8] bg-[#f5f4ee]">
         <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">
           <span role="heading" aria-level="3">Gestión de usuarios, roles y seguridad</span>
-          <span class="ml-2 inline-block rounded-md bg-[#e8f1eb] px-2 text-sm">Completado · 2 roles · 2 usuarios · 2 pruebas superadas</span>
+          <span class="ml-2 inline-block rounded-md bg-[#e8f1eb] px-2 text-sm">Completado · 2 roles · 2 usuarios · Lectura y escritura verificadas</span>
         </summary>
         <div class="min-w-0 px-4 pb-4 [overflow-wrap:anywhere]">
           <h4 class="mb-2 font-bold text-[#245c49]">Roles y permisos</h4>
-          <p class="mb-3 text-[#64716c]">El rol de administración permite gestionar íntegramente <code>pastorets_2026</code> sin conceder privilegios globales sobre el servidor. El rol de consulta aplica el principio de mínimo privilegio. Solo permite leer los datos necesarios para consultar participantes, ensayos, representaciones y repartos.</p>
+          <p class="mb-3 text-[#64716c]">Ambos roles se limitan a <code>pastorets_2026.*</code>. Con <code>ALL PRIVILEGES</code>, <code>rol_admin_pastorets</code> permite administrar toda la base de datos sin conceder privilegios globales sobre el servidor.</p>
+          <p class="mb-3 text-[#64716c]">Para consultar los datos basta con <code>SELECT</code>. Por eso, <code>rol_usuario_pastorets</code> aplica el principio de mínimo privilegio y permite leer todas las tablas y vistas del esquema sin insertar, modificar ni eliminar registros.</p>
           <div class="my-4 overflow-x-auto rounded-xl border border-[#dce1d8] bg-[#fffefa]" tabindex="0" role="region" aria-label="Comparativa de permisos">
             <table class="w-full border-collapse text-sm text-[#202c29] [overflow-wrap:normal]">
               <caption class="px-3 py-2 text-left font-bold text-[#245c49]">Permisos sobre <code>pastorets_2026.*</code></caption>
-              <thead class="bg-[#e8f1eb]"><tr><th scope="col" class="px-3 py-2 text-left">Cuenta</th><th scope="col" class="px-3 py-2 text-left">Rol predeterminado</th><th scope="col" class="px-3 py-2 text-left">Privilegios</th><th scope="col" class="px-3 py-2 text-left">Escritura</th></tr></thead>
+              <thead class="bg-[#e8f1eb]"><tr><th scope="col" class="px-3 py-2 text-left">Cuenta</th><th scope="col" class="px-3 py-2 text-left">Rol predeterminado</th><th scope="col" class="px-3 py-2 text-left">Privilegios</th><th scope="col" class="px-3 py-2 text-left">Prueba de UPDATE</th></tr></thead>
               <tbody>
-                <tr class="border-t border-[#dce1d8]"><th scope="row" class="px-3 py-2 text-left"><code>usuario_pastorets@localhost</code></th><td class="px-3 py-2"><code>rol_usuario_pastorets</code></td><td class="px-3 py-2"><code>SELECT</code></td><td class="px-3 py-2">Denegada</td></tr>
-                <tr class="border-t border-[#dce1d8]"><th scope="row" class="px-3 py-2 text-left"><code>admin_pastorets@localhost</code></th><td class="px-3 py-2"><code>rol_admin_pastorets</code></td><td class="px-3 py-2"><code>ALL PRIVILEGES</code></td><td class="px-3 py-2">Permitida</td></tr>
+                <tr class="border-t border-[#dce1d8]"><th scope="row" class="px-3 py-2 text-left"><code>usuario_pastorets@localhost</code></th><td class="px-3 py-2"><code>rol_usuario_pastorets</code></td><td class="px-3 py-2"><code>SELECT</code></td><td class="px-3 py-2">Denegado (error 1142)</td></tr>
+                <tr class="border-t border-[#dce1d8]"><th scope="row" class="px-3 py-2 text-left"><code>admin_pastorets@localhost</code></th><td class="px-3 py-2"><code>rol_admin_pastorets</code></td><td class="px-3 py-2"><code>ALL PRIVILEGES</code></td><td class="px-3 py-2">Permitido sin cambiar el nombre</td></tr>
               </tbody>
             </table>
           </div>
@@ -2534,15 +2541,15 @@ ORDER BY
           <p class="mb-3 text-[#64716c]">MySQL genera una contraseña aleatoria para cada cuenta local mediante <code>IDENTIFIED BY RANDOM PASSWORD</code>. El script asigna cada rol con <code>GRANT</code> y lo activa automáticamente al iniciar sesión con <code>SET DEFAULT ROLE</code>. Las consultas <code>SHOW GRANTS</code> verifican los permisos de cada rol y su asignación. La cláusula <code>USING</code> permite comprobar los privilegios heredados.</p>
           <h4 class="mb-2 font-bold text-[#245c49]">Validaciones en MySQL Workbench</h4>
           <p class="mb-3 text-[#64716c]">Ambas cuentas se conectaron correctamente. En cada sesión, <code>CURRENT_USER()</code> identificó la cuenta y <code>CURRENT_ROLE()</code> confirmó que estaba activo el rol indicado en la tabla.</p>
-          <p class="mb-3 text-[#64716c]"><strong>Solo lectura · Prueba superada.</strong> La consulta <code>SELECT</code> devolvió 84 participantes. Al probar por separado el <code>UPDATE</code> que figura comentado en el script, MySQL devolvió el <strong>error 1142</strong>. Era el resultado esperado. La denegación confirma que la cuenta puede consultar los datos y que el rol impide modificarlos.</p>
+          <p class="mb-3 text-[#64716c]"><strong>Solo lectura · Prueba superada.</strong> La consulta <code>SELECT</code> devolvió 84 participantes. Al probar por separado el <code>UPDATE</code> que figura comentado en el script, MySQL devolvió el <strong>error 1142</strong>. Este error es el resultado esperado porque la cuenta tiene permiso de lectura y carece del permiso de modificación.</p>
           <p class="mb-3 text-[#64716c]"><strong>Administración · Prueba superada.</strong> MySQL permitió el mismo <code>UPDATE</code> sobre el participante con identificador 1. La asignación <code>SET nombre = nombre</code> conservó el valor original y permitió verificar el permiso de escritura.</p>
-          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+          <details id="sql-usuarios_roles" class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
             <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Creación de roles y usuarios</summary>
             <div class="min-w-0 px-4 pb-4">
               <div class="mb-2 flex flex-wrap items-center gap-3">
                 <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
                 <span class="text-sm text-[#245c49]" role="status"></span>
-                <a class="font-semibold text-[#245c49] underline [overflow-wrap:anywhere]" href="usuruarios_roles.sql">usuruarios_roles.sql</a>
+                <a class="font-semibold text-[#245c49] underline [overflow-wrap:anywhere]" href="usuarios_roles.sql">usuarios_roles.sql</a>
               </div>
               <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de Creación de roles y usuarios"><code data-sql>-- GESTIÓN DE USUARIOS Y ROLES
 -- Proyecto Els Pastorets 2026
@@ -2636,7 +2643,7 @@ FROM mysql.default_roles AS dr
 WHERE dr.user IN ('admin_pastorets', 'usuario_pastorets');</code></pre>
             </div>
           </details>
-          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+          <details id="sql-usuario_pastorets" class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
             <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Prueba de solo lectura</summary>
             <div class="min-w-0 px-4 pb-4">
               <div class="mb-2 flex flex-wrap items-center gap-3">
@@ -2659,7 +2666,7 @@ SELECT
     p.nombre,
     p.apellido_1
 FROM participantes AS p
-ORDER BY p.id_participante;
+ORDER BY p.id_participante;    
 
 -- Verificar que el usuario no puede modificar datos.
 -- Prueba sin alterar el contenido de la tabla.
@@ -2677,7 +2684,7 @@ ORDER BY p.id_participante;
 -- Se confirma que el usuario no tiene permisos de modificación.</code></pre>
             </div>
           </details>
-          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+          <details id="sql-administrador_pastorets" class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
             <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Prueba de administración</summary>
             <div class="min-w-0 px-4 pb-4">
               <div class="mb-2 flex flex-wrap items-center gap-3">
@@ -2698,7 +2705,7 @@ SELECT
 
 UPDATE participantes
 SET nombre = nombre
-WHERE id_participante = 1;
+WHERE id_participante = 1;   
 
 -- Resultado obtenido: ejecución correcta.
 -- Se confirma que el administrador tiene permisos de modificación.
@@ -3218,7 +3225,11 @@ ORDER BY ap.experiencia DESC;</code></pre>
       const section = document.getElementById(link.hash.slice(1));
       if (!(section instanceof HTMLDetailsElement)) return;
 
-      const openSection = () => { section.open = true; };
+      const openSection = () => {
+        for (let panel = section; panel; panel = panel.parentElement.closest("details")) {
+          panel.open = true;
+        }
+      };
       const openFromHash = () => {
         if (location.hash === link.hash) openSection();
       };

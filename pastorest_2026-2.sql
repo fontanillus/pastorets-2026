@@ -8402,6 +8402,8 @@ WHERE e.event_schema = 'pastorets_2026';
 
 SHOW VARIABLES LIKE 'event_scheduler';
 
+SHOW CREATE TABLE convocatorias_actores;
+
 -- RESULTADOS DE LA VALIDACIÓN:
 -- Dos procedimientos almacenados creados correctamente.
 -- Procedimiento de mantenimiento con gestión de transacciones.
