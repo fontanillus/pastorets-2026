@@ -262,13 +262,13 @@ ORDER BY prt.id_representacion;</code></pre>
       </summary>
       <section aria-labelledby="modelo-conceptual" class="mb-7 min-w-0">
         <h3 id="modelo-conceptual" class="mb-2 text-[1.12rem] font-bold text-[#245c49]">Modelo conceptual integrado</h3>
-        <p class="mb-4 text-[#64716c]">Las 19 tablas operativas se representan mediante ocho entidades y once relaciones en notación de Chen. Cada entidad aparece una sola vez. Sus atributos y relaciones se conectan en un único diagrama. Las siete tablas auxiliares quedan fuera del diagrama.</p>
+        <p class="mb-4 text-[#64716c]">El diagrama en notación de Chen representa las 19 tablas operativas originales mediante ocho entidades y once relaciones e incorpora la entidad de auditoría. Una línea discontinua indica que el trigger genera el historial a partir de REPARTOS. Las siete tablas auxiliares quedan fuera del diagrama.</p>
         <div class="mb-4 flex flex-wrap gap-x-5 gap-y-2 text-[#245c49]">
           <a href="img/diagrama-er.svg" target="_blank" rel="noopener" class="font-semibold underline">Abrir SVG completo para ampliar</a>
           <a href="img/diagrama-er.svg" download class="font-semibold underline">Descargar SVG</a>
         </div>
         <figure class="m-0 min-w-0 rounded-[14px] border border-[#dce1d8] bg-[#fffefa] p-3.5 md:p-6">
-          <img class="block h-auto w-full" src="img/diagrama-er.svg" width="3560" height="3000" alt="Diagrama lógico de Chen de las 19 tablas operativas, con entidades, atributos, especialización y cardinalidades de las relaciones.">
+          <img class="block h-auto w-full" src="img/diagrama-er.svg" width="3560" height="3390" alt="Diagrama lógico de Chen de las 19 tablas operativas originales y la tabla de auditoría vinculada a REPARTOS mediante el trigger.">
           <figcaption class="mt-3 text-[0.9rem] text-[#64716c]">Las claves, referencias y condiciones de dominio corresponden a la estructura final de MySQL. La pertenencia total a los subtipos, las incompatibilidades de reparto, la asignación conjunta de GETSÉ y SIMEÓ y la cobertura de las representaciones se revisan al validar los datos.</figcaption>
         </figure>
       </section>
@@ -281,7 +281,7 @@ ORDER BY prt.id_representacion;</code></pre>
         <span class="min-w-0 text-xl leading-[1.3] font-bold text-[#202c29]" role="heading" aria-level="2">Modelo relacional</span>
         <span class="hidden text-[0.92rem] text-[#64716c] md:block">Tablas, atributos y claves.</span>
       </summary>
-      <p class="mb-4 max-w-[760px] text-[#64716c]">Las 19 tarjetas muestran la estructura final de las tablas operativas. Cada definición SQL inicial se puede consultar desde su tarjeta. El desplegable al pie reúne los cambios posteriores que afectan al esquema.</p>
+      <p class="mb-4 max-w-[760px] text-[#64716c]">Las 20 tarjetas muestran las 19 tablas operativas originales y la tabla de auditoría. Las definiciones SQL iniciales figuran junto a las tablas originales y la definición de auditoría figura entre las evidencias SQL. El desplegable al pie reúne los cambios posteriores que afectan al esquema.</p>
       <p class="mb-4 max-w-[760px] text-[#64716c]">Cada tarjeta representa una tabla. <strong>PK</strong> indica una clave primaria; <strong>PK+</strong> marca las columnas de una clave primaria compuesta; <strong>FK</strong> identifica una clave foránea y <strong>FK+</strong> las columnas que forman conjuntamente una FK compuesta. Las referencias se muestran debajo de cada esquema.</p>
       <div class="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
         <article class="min-w-0 overflow-hidden rounded-xl border border-[#dce1d8] bg-[#fffefa]">
@@ -583,7 +583,7 @@ donde
     id_participante PK+, FK+,
     id_personaje PK+, FK+,
     observaciones,
-    estado_asistencia VARCHAR(20) NOT NULL DEFAULT 'prevista',
+    estado_asistencia VARCHAR(25) NOT NULL DEFAULT 'prevista',
     id_sustituto INT NULL, FK+
 )
 
@@ -595,14 +595,14 @@ donde
         referencia ACTORES_PERSONAJES
 
 restricciones de MySQL
-    CHECK (estado_asistencia IN ('prevista', 'asistio', 'ausente'))
+    CHECK (estado_asistencia IN ('prevista', 'asistio', 'ausente', 'pendiente_confirmacion'))
     CHECK (id_sustituto IS NULL OR id_sustituto &lt;&gt; id_participante)
     CHECK (id_sustituto IS NULL OR estado_asistencia = 'ausente')</code></pre>
           <div class="px-4">
       <details class="my-4 min-w-0 rounded-xl border border-[#dce1d8] bg-[#f5f4ee]">
         <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Definición inicial de convocatorias_actores</summary>
         <div class="min-w-0 px-4 pb-4">
-          <p class="mb-3 text-[#64716c]">Definición CREATE TABLE del archivo original.</p>
+          <p class="mb-3 text-[#64716c]">El <code>CREATE TABLE</code> inicial admitía tres estados. El <code>ALTER TABLE</code> posterior amplió el campo y añadió el cuarto estado.</p>
           <div class="mb-2 flex flex-wrap items-center gap-3">
             <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
             <span class="text-sm text-[#245c49]" role="status"></span>
@@ -632,6 +632,31 @@ restricciones de MySQL
 
     CHECK (id_sustituto IS NULL OR estado_asistencia = &#39;ausente&#39;)
 );</code></pre>
+        </div>
+      </details>
+      <details class="my-4 min-w-0 rounded-xl border border-[#dce1d8] bg-[#f5f4ee]">
+        <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Actualización de estado_asistencia</summary>
+        <div class="min-w-0 px-4 pb-4">
+          <p class="mb-3 text-[#64716c]">La definición vigente permite distinguir una asistencia pendiente de confirmación de una ausencia. La consulta final muestra la estructura resultante.</p>
+          <div class="mb-2 flex flex-wrap items-center gap-3">
+            <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+            <span class="text-sm text-[#245c49]" role="status"></span>
+          </div>
+          <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="Actualización de estado_asistencia"><code data-sql>ALTER TABLE convocatorias_actores
+    DROP CHECK convocatorias_actores_chk_1,
+    MODIFY COLUMN estado_asistencia VARCHAR(25)
+        NOT NULL DEFAULT 'prevista',
+    ADD CONSTRAINT convocatorias_actores_chk_1
+        CHECK (estado_asistencia IN (
+            'prevista',
+            'asistio',
+            'ausente',
+            'pendiente_confirmacion'
+        ));
+
+-- Verificar la modificación.
+
+SHOW CREATE TABLE convocatorias_actores;</code></pre>
         </div>
       </details>
           </div>
@@ -938,6 +963,18 @@ donde
       </details>
           </div>
         </article>
+        <article class="min-w-0 overflow-hidden rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+          <h3 class="border-b border-[#dce1d8] bg-[#f3f6f8] px-4 py-3 font-mono text-[0.95rem] font-bold">20. AUDITORIA_REPARTOS</h3>
+          <pre class="m-0 overflow-x-auto bg-[#030719] p-4 font-mono text-[0.9rem] leading-[1.65] whitespace-pre-wrap break-words text-[#f4f6ff]"><code>AUDITORIA_REPARTOS (
+    id_auditoria PK,
+    id_representacion,
+    id_personaje,
+    id_participante_anterior,
+    id_participante_nuevo,
+    fecha_modificacion
+)</code></pre>
+          <p class="px-4 py-3 text-sm text-[#64716c]">Historial generado por <code>trg_auditoria_repartos</code>. La representación y el personaje identifican el contexto del cambio. Los identificadores del intérprete anterior y del nuevo se conservan sin FK declaradas.</p>
+        </article>
       </div>
       <p class="mb-4 mt-4 max-w-[760px] text-[#64716c]"><strong>Unicidad.</strong> En PERSONAJES y ESPECIALIDADES el nombre es único, y en ESCENAS lo es el número de escena. ENSAYOS combina fecha, hora y lugar. REPRESENTACIONES combina fecha y hora. La clave primaria de REPARTOS_TECNICOS permite que un técnico esté cualificado para varias especialidades y desarrolle como máximo una por representación.</p>
       <p class="mb-4 max-w-[760px] text-[#64716c]"><strong>Capacidades y sustituciones.</strong> Las FK compuestas comprueban que la pareja completa intérprete–personaje o técnico–especialidad figure en su tabla de capacidades. En CONVOCATORIAS_ACTORES, <code>id_sustituto</code> es opcional. Cuando tiene valor, la FK <code>(id_sustituto, id_personaje)</code> comprueba que el sustituto pueda interpretar el personaje y los <code>CHECK</code> exigen que el convocado esté ausente y que sea una persona distinta.</p>
@@ -1005,9 +1042,9 @@ DROP INDEX id_representacion;</code></pre>
         </article>
       </div>
       <p class="mb-4 max-w-[760px] text-[#64716c] my-4">Revisión individual basada en la estructura final de MySQL y las dependencias funcionales derivadas de las reglas de negocio conocidas.</p>
-      <div class="my-4 overflow-x-auto rounded-xl border border-[#dce1d8] focus-visible:outline-3 focus-visible:outline-[#bc8540]" tabindex="0" role="region" aria-label="Revisión de las 19 tablas operativas">
+      <div class="my-4 overflow-x-auto rounded-xl border border-[#dce1d8] focus-visible:outline-3 focus-visible:outline-[#bc8540]" tabindex="0" role="region" aria-label="Revisión de las 19 tablas operativas originales y la tabla de auditoría">
         <table class="w-full border-collapse text-sm text-[#202c29]">
-          <caption class="bg-[#f5f4ee] px-3 py-2 text-left font-bold text-[#245c49]">Revisión de las 19 tablas operativas</caption>
+          <caption class="bg-[#f5f4ee] px-3 py-2 text-left font-bold text-[#245c49]">Revisión de las 19 tablas operativas originales y la tabla de auditoría</caption>
           <thead class="bg-[#e8f1eb]"><tr><th scope="col" class="px-3 py-2 text-left">Tabla</th><th scope="col" class="px-3 py-2 text-left">1FN</th><th scope="col" class="px-3 py-2 text-left">2FN</th><th scope="col" class="px-3 py-2 text-left">3FN</th><th scope="col" class="px-3 py-2 text-left">Justificación técnica</th></tr></thead>
           <tbody>
             <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>participantes</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">La clave simple identifica los datos personales, registrados como valores individuales.</td></tr>
@@ -1020,7 +1057,7 @@ DROP INDEX id_representacion;</code></pre>
             <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>ensayos</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">El tipo y las observaciones dependen del ensayo, identificado también por la combinación de fecha, hora y lugar.</td></tr>
             <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>escenas</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">El acto, el título y la descripción dependen de la escena. El número de escena es una clave alternativa.</td></tr>
             <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>ensayos_escenas</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Cada fila contiene solo la pareja ensayo–escena que forma la clave.</td></tr>
-            <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>convocatorias_actores</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Las observaciones, el estado y el sustituto dependen de la combinación ensayo–intérprete–personaje.</td></tr>
+            <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>convocatorias_actores</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Las observaciones, el estado y el sustituto dependen de la combinación ensayo–intérprete–personaje. La ampliación del dominio de <code>estado_asistencia</code> a cuatro estados no cambia esa dependencia.</td></tr>
             <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>convocatorias_tecnicos</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Las observaciones dependen de la combinación ensayo–técnico–especialidad.</td></tr>
             <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>representaciones</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Lugar y observaciones dependen de la función. Fecha y hora forman una clave alternativa.</td></tr>
             <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>repartos</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">El intérprete y las observaciones dependen de la combinación representación–personaje.</td></tr>
@@ -1029,6 +1066,7 @@ DROP INDEX id_representacion;</code></pre>
             <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>escenas_personajes</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">La fila registra la presencia de un personaje en una escena y contiene solo la pareja que forma la clave.</td></tr>
             <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>incompatibilidades_personajes</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">El motivo describe la incompatibilidad de la pareja ordenada completa.</td></tr>
             <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>disponibilidades_representaciones</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">El origen depende de la combinación participante–representación.</td></tr>
+            <tr class="border-t border-[#dce1d8] align-top"><th scope="row" class="px-3 py-2 text-left font-semibold"><code>auditoria_repartos</code></th><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Sí</td><td class="px-3 py-2">Los valores son atómicos y dependen del identificador simple del evento. La representación, el personaje, los dos intérpretes y la fecha describen el cambio registrado, sin dependencias transitivas identificadas.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1173,7 +1211,7 @@ IN ((2, 4), (2, 14), (3, 6));</code></pre>
           </tbody>
         </table>
       </div>
-      <p class="mb-4 max-w-[760px] text-[#64716c]">Las 19 tablas operativas cumplen el mínimo de 15 registros por tabla, con las dos excepciones de referencia autorizadas por la profesora, <code>especialidades</code> (4 registros) e <code>incompatibilidades_personajes</code> (3 registros).</p>
+      <p class="mb-4 max-w-[760px] text-[#64716c]">Las 19 tablas operativas originales cumplen el mínimo de 15 registros por tabla, con las dos excepciones de referencia autorizadas por la profesora, <code>especialidades</code> (4 registros) e <code>incompatibilidades_personajes</code> (3 registros). Rita también aceptó la excepción para <code>auditoria_repartos</code>, con 0 registros en la validación. El historial debe reflejar modificaciones reales de los repartos. Generar filas artificiales para alcanzar el mínimo de 15 falsearía la auditoría.</p>
       <details class="my-4 min-w-0 rounded-xl border border-[#dce1d8] bg-[#f5f4ee]">
         <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Participantes, subtipos y solapamiento</summary>
         <div class="min-w-0 px-4 pb-4">
@@ -1250,7 +1288,7 @@ FROM repartos_tecnicos;</code></pre>
         <span class="min-w-0 text-xl leading-[1.3] font-bold text-[#202c29]" role="heading" aria-level="2">Tablas auxiliares y proceso de validación</span>
         <span class="hidden text-[0.92rem] text-[#64716c] md:block">Propuestas y respaldos conservados durante el desarrollo.</span>
       </summary>
-      <p class="mb-4 max-w-[760px] text-[#64716c]">El esquema contiene 26 tablas permanentes, 19 operativas y 7 auxiliares. Las auxiliares se conservan en el mismo esquema como evidencia de las propuestas, los respaldos y la validación durante el desarrollo. Quedan fuera del modelo relacional operativo.</p>
+      <p class="mb-4 max-w-[760px] text-[#64716c]">El esquema contiene 27 tablas permanentes (19 operativas originales, 7 auxiliares de desarrollo y 1 de auditoría). Las auxiliares se conservan en el mismo esquema como evidencia de las propuestas, los respaldos y la validación durante el desarrollo. Quedan fuera del modelo relacional operativo.</p>
       <div class="my-4 overflow-x-auto rounded-xl border border-[#dce1d8] focus-visible:outline-3 focus-visible:outline-[#bc8540]" tabindex="0" role="region" aria-label="Tablas auxiliares permanentes">
         <table class="w-full border-collapse text-sm text-[#202c29]">
           <caption class="bg-[#f5f4ee] px-3 py-2 text-left font-bold text-[#245c49]">Tablas auxiliares permanentes</caption>
@@ -1297,8 +1335,9 @@ FROM respaldo_convocatorias_validadas;</code></pre>
         <span class="min-w-0 text-xl leading-[1.3] font-bold text-[#202c29]" role="heading" aria-level="2">Alcance de esta entrega</span>
         <span class="hidden text-[0.92rem] text-[#64716c] md:block">Documentación y validaciones del proyecto</span>
       </summary>
-      <p class="mb-4 max-w-[760px] text-[#64716c]">Esta entrega documenta los requisitos y las reglas de negocio vigentes, el diagrama Entidad-Relación, el modelo relacional actualizado, la implementación de las 19 tablas operativas en MySQL y las siete tablas auxiliares utilizadas durante el desarrollo.</p>
+      <p class="mb-4 max-w-[760px] text-[#64716c]">Esta entrega documenta los requisitos y las reglas de negocio vigentes, el diagrama Entidad-Relación, el modelo relacional actualizado y la implementación en MySQL de 27 tablas (19 operativas originales, 7 auxiliares de desarrollo y 1 de auditoría).</p>
       <p class="mb-4 max-w-[760px] text-[#64716c]">Incluye la revisión de normalización hasta la tercera forma normal (3FN), las restricciones de integridad, la validación de datos, las tres vistas obligatorias, las evidencias del cumplimiento de la rúbrica y las 15 consultas de presentación ejecutadas y validadas en MySQL Workbench.</p>
+      <p class="mb-4 max-w-[760px] text-[#64716c]">También se documentan los usuarios y roles, las funciones, los procedimientos, los triggers, la auditoría y la programación diaria del mantenimiento. Quedan pendientes la primera ejecución automática del evento y la validación del script completo desde una base vacía.</p>
       <p class="mb-4 max-w-[760px] text-[#64716c]">El proyecto reproduce necesidades reales de organización teatral utilizando datos totalmente ficticios, generados exclusivamente con fines académicos.</p>
     </details>
     <details id="rubrica-sql" class="group mb-3 min-w-0 rounded-[14px] border border-[#dce1d8] bg-[#fffefa] shadow-[0_16px_40px_rgb(34_49_41/0.08)] [&>:not(summary)]:mx-4 [&>:last-child]:mb-4 [&>summary+*]:mt-5 md:[&>:not(summary)]:mx-6 md:[&>:last-child]:mb-6">
@@ -1308,13 +1347,553 @@ FROM respaldo_convocatorias_validadas;</code></pre>
         <span class="min-w-0 text-xl leading-[1.3] font-bold text-[#202c29]" role="heading" aria-level="2">Cumplimiento de la rúbrica y evidencias SQL</span>
       </summary>
 
+      <details class="[overflow-wrap:anywhere] my-4 min-w-0 rounded-xl border border-[#dce1d8] bg-[#f5f4ee]">
+        <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">
+          <span role="heading" aria-level="3">Objetos almacenados y auditoría</span>
+          <span class="ml-2 inline-block rounded-md bg-[#e8f1eb] px-2 text-sm">Completado · 2 UDF · 2 procedimientos almacenados · 2 triggers · 1 evento · 1 tabla de auditoría</span>
+        </summary>
+        <div class="min-w-0 px-4 pb-4">
+          <p class="mb-3 text-[#64716c]"><strong>Implementado.</strong> Dos funciones definidas por el usuario, dos procedimientos almacenados (consulta y mantenimiento con transacciones), dos triggers, un evento diario y una tabla de auditoría. El procedimiento de consulta es una aportación adicional.</p>
+          <p class="mb-3 text-[#64716c]">Rita aceptó la excepción al mínimo de 15 registros para <code>auditoria_repartos</code>. La programación del evento se validó en MySQL Workbench. Su primera ejecución automática sigue pendiente.</p>
+          <p class="mb-3 text-[#64716c]">Las definiciones se reproducen literalmente. En clientes que interpretan <code>DELIMITER</code>, para ejecutar por separado los procedimientos y los triggers, usa <code>END$$</code> como cierre del bloque antes de restablecer <code>DELIMITER ;</code>. Para las verificaciones, selecciona el esquema <code>pastorets_2026</code>.</p>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">fx_nombre_completo</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <dl class="mb-4 space-y-3 text-[#64716c]">
+                <div><dt class="font-semibold text-[#245c49]">Finalidad</dt><dd>Mostrar el nombre y los apellidos en una sola columna.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Explicación técnica</dt><dd><code>CONCAT_WS</code> une los campos con espacios y omite el segundo apellido si es <code>NULL</code>. La función es determinista y se declara <code>NO SQL</code>.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Resultado obtenido</dt><dd>MARIA BOSCH en la prueba con segundo apellido nulo.</dd></div>
+              </dl>
+              <p class="mb-2 text-sm font-semibold text-[#245c49]">Definición SQL</p>
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de fx_nombre_completo"><code data-sql>CREATE FUNCTION pastorets_2026.fx_nombre_completo(
+    nombre VARCHAR(50),
+    apellido_1 VARCHAR(50),
+    apellido_2 VARCHAR(50)
+)
+RETURNS VARCHAR(152)
+DETERMINISTIC
+NO SQL
+RETURN CONCAT_WS(&#39; &#39;, nombre, apellido_1, apellido_2);</code></pre>
+              <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+                <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Consultas de verificación</summary>
+                <div class="min-w-0 px-4 pb-4">
+                  <div class="mb-2 flex flex-wrap items-center gap-3">
+                    <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                    <span class="text-sm text-[#245c49]" role="status"></span>
+                  </div>
+                  <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="Verificación de fx_nombre_completo"><code data-sql>SELECT
+    p.id_participante,
+    fx_nombre_completo(
+        p.nombre,
+        p.apellido_1,
+        p.apellido_2
+    ) AS nombre_completo
+FROM participantes AS p
+ORDER BY p.apellido_1, p.apellido_2;
+
+-- Verificar la funci&#243;n sin segundo apellido.
+SELECT pastorets_2026.fx_nombre_completo(
+    &#39;MARIA&#39;, &#39;BOSCH&#39;, NULL
+) AS nombre_completo;</code></pre>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">fx_total_representaciones</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <dl class="mb-4 space-y-3 text-[#64716c]">
+                <div><dt class="font-semibold text-[#245c49]">Finalidad</dt><dd>Contar las representaciones asignadas a cada intérprete.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Explicación técnica</dt><dd><code>COUNT(DISTINCT r.id_representacion)</code> cuenta una vez cada representación, aunque el intérprete tenga dos personajes como GETSÉ y SIMEÓ. El resultado depende del reparto vigente.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Resultado obtenido</dt><dd>En la prueba aislada, AITANA VIDAL SERRA (56) encabezó el listado con 8 representaciones.</dd></div>
+              </dl>
+              <p class="mb-2 text-sm font-semibold text-[#245c49]">Definición SQL</p>
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de fx_total_representaciones"><code data-sql>CREATE FUNCTION pastorets_2026.fx_total_representaciones(
+    id_actor INT
+)
+RETURNS INT UNSIGNED
+NOT DETERMINISTIC
+READS SQL DATA
+RETURN (
+    SELECT COUNT(DISTINCT r.id_representacion)
+    FROM repartos AS r
+    WHERE r.id_participante = id_actor
+);</code></pre>
+              <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+                <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Consultas de verificación</summary>
+                <div class="min-w-0 px-4 pb-4">
+                  <div class="mb-2 flex flex-wrap items-center gap-3">
+                    <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                    <span class="text-sm text-[#245c49]" role="status"></span>
+                  </div>
+                  <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="Verificación de fx_total_representaciones"><code data-sql>SELECT
+    p.id_participante,
+    fx_nombre_completo(
+        p.nombre,
+        p.apellido_1,
+        p.apellido_2
+    ) AS nombre_completo,
+    fx_total_representaciones(
+        p.id_participante
+    ) AS total_representaciones
+FROM participantes AS p
+INNER JOIN actores_actrices AS a
+    ON p.id_participante = a.id_participante
+ORDER BY total_representaciones DESC, nombre_completo;</code></pre>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">sp_convocatorias_participante</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <dl class="mb-4 space-y-3 text-[#64716c]">
+                <div><dt class="font-semibold text-[#245c49]">Finalidad</dt><dd>Consultar los ensayos artísticos de un participante.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Explicación técnica</dt><dd>Recibe el identificador, comprueba la existencia del participante y sus convocatorias y, cuando las hay, devuelve los ensayos y personajes ordenados por fecha y hora.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Resultado obtenido</dt><dd>El SQL documenta el listado de Nora (60) como resultado esperado. En la copia aislada, cuya carga de desarrollo presentó errores, tanto 60 como 72 devolvieron «El participante no tiene convocatorias artísticas», y 999 devolvió «El participante no existe». La prueba adicional con 1 devolvió cuatro ensayos de ALBERT RIERA VIDAL como LLUQUET.</dd></div>
+              </dl>
+              <p class="mb-2 text-sm font-semibold text-[#245c49]">Definición SQL</p>
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de sp_convocatorias_participante"><code data-sql>DELIMITER $$
+
+CREATE PROCEDURE pastorets_2026.sp_convocatorias_participante(
+    IN id_actor INT
+)
+READS SQL DATA
+BEGIN
+    IF NOT EXISTS (
+        SELECT p.id_participante
+        FROM participantes AS p
+        WHERE p.id_participante = id_actor
+    ) THEN
+        SELECT &#39;El participante no existe&#39; AS mensaje;
+
+    ELSEIF NOT EXISTS (
+        SELECT ca.id_participante
+        FROM convocatorias_actores AS ca
+        WHERE ca.id_participante = id_actor
+    ) THEN
+        SELECT &#39;El participante no tiene convocatorias art&#237;sticas&#39; AS mensaje;
+
+    ELSE
+        SELECT
+            p.id_participante,
+            fx_nombre_completo(
+                p.nombre,
+                p.apellido_1,
+                p.apellido_2
+            ) AS nombre_completo,
+            e.fecha,
+            e.hora,
+            e.tipo,
+            pe.nombre AS personaje
+        FROM convocatorias_actores AS ca
+        INNER JOIN participantes AS p
+            ON ca.id_participante = p.id_participante
+        INNER JOIN ensayos AS e
+            ON ca.id_ensayo = e.id_ensayo
+        INNER JOIN personajes AS pe
+            ON ca.id_personaje = pe.id_personaje
+        WHERE ca.id_participante = id_actor
+        ORDER BY e.fecha, e.hora;
+    END IF;
+END;
+
+DELIMITER ;</code></pre>
+              <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+                <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Consultas de verificación</summary>
+                <div class="min-w-0 px-4 pb-4">
+                  <div class="mb-2 flex flex-wrap items-center gap-3">
+                    <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                    <span class="text-sm text-[#245c49]" role="status"></span>
+                  </div>
+                  <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="Verificación de sp_convocatorias_participante"><code data-sql>CALL pastorets_2026.sp_convocatorias_participante(60);
+
+-- Caso 2: Participante existente sin convocatorias art&#237;sticas.
+-- Resultado esperado: El participante no tiene convocatorias art&#237;sticas.
+CALL pastorets_2026.sp_convocatorias_participante(72);
+
+-- Caso 3: Participante inexistente.
+-- Resultado esperado: El participante no existe.
+CALL pastorets_2026.sp_convocatorias_participante(999);
+
+-- Comprobaci&#243;n adicional del caso con convocatorias en la copia aislada.
+CALL pastorets_2026.sp_convocatorias_participante(1);</code></pre>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">sp_mantenimiento_convocatorias</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <dl class="mb-4 space-y-3 [overflow-wrap:anywhere] text-[#64716c]">
+                <div><dt class="font-semibold text-[#245c49]">Finalidad</dt><dd>El mantenimiento automático cambia de <code>prevista</code> a <code>pendiente_confirmacion</code> las convocatorias de ensayos anteriores a <code>CURDATE()</code>. Así, la organización puede confirmar si el intérprete asistió o estuvo ausente sin que el sistema presuponga ninguna de las dos posibilidades.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Compatibilidad comprobada</dt><dd>Se verificó que el nuevo estado cabe en <code>estado_asistencia VARCHAR(25)</code> y cumple la restricción <code>CHECK</code> vigente.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Transacción y control de errores</dt><dd><code>START TRANSACTION</code> inicia la transacción y <code>COMMIT</code> confirma la actualización. Si se produce una excepción SQL, el manejador definido con <code>DECLARE EXIT HANDLER FOR SQLEXCEPTION</code> ejecuta <code>ROLLBACK</code> para deshacer los cambios y <code>RESIGNAL</code> para comunicar el error a quien llamó al procedimiento.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Comprobaciones documentadas</dt><dd>El script cuenta las convocatorias que cumplen el filtro y consulta los totales por estado después de cada una de las dos llamadas para poder compararlos. Sin cambios de fecha ni de datos, la segunda llamada debería conservar los totales. El archivo no recoge los recuentos obtenidos. Una actualización manual posterior marca las asistencias confirmadas por la organización como <code>asistio</code> y se vuelven a consultar los totales.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Definición instalada</dt><dd>El código fuente incluye <code>COMMIT</code>. La nota de validación del 13/12/2026 deja pendiente confirmar su presencia en la definición instalada mediante <code>SHOW CREATE PROCEDURE</code>.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Prueba de error</dt><dd>El script conserva un <code>SIGNAL SQLSTATE &apos;45000&apos;</code> comentado fuera del procedimiento. El fragmento por sí solo no activa el manejador y no consta el resultado de la reversión.</dd></div>
+              </dl>
+              <p class="mb-2 text-sm font-semibold text-[#245c49]">Definición SQL</p>
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de sp_mantenimiento_convocatorias"><code data-sql>DELIMITER $$
+
+CREATE PROCEDURE pastorets_2026.sp_mantenimiento_convocatorias()
+MODIFIES SQL DATA
+BEGIN
+
+    -- Gestionar posibles errores durante la transacción.
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    -- Iniciar la transacción.
+    START TRANSACTION;
+
+    -- Actualizar las convocatorias pendientes de confirmación.
+    UPDATE convocatorias_actores AS ca
+    INNER JOIN ensayos AS e
+        ON ca.id_ensayo = e.id_ensayo
+    SET ca.estado_asistencia = 'pendiente_confirmacion'
+    WHERE e.fecha &lt; CURDATE()
+        AND ca.estado_asistencia = 'prevista';
+
+    -- Confirmar los cambios.
+    COMMIT;
+
+END;
+
+DELIMITER ;</code></pre>
+              <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+                <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Consultas de verificación</summary>
+                <div class="min-w-0 px-4 pb-4">
+                  <div class="mb-2 flex flex-wrap items-center gap-3">
+                    <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                    <span class="text-sm text-[#245c49]" role="status"></span>
+                  </div>
+                  <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="Verificación de sp_mantenimiento_convocatorias"><code data-sql>SHOW PROCEDURE STATUS
+WHERE Db = 'pastorets_2026';
+
+SHOW CREATE PROCEDURE pastorets_2026.sp_mantenimiento_convocatorias;
+
+-- Comprobar las convocatorias pendientes de actualización.
+
+SELECT
+    COUNT(*) AS convocatorias_pendientes
+FROM convocatorias_actores AS ca
+INNER JOIN ensayos AS e
+    ON ca.id_ensayo = e.id_ensayo
+WHERE e.fecha &lt; CURDATE()
+    AND ca.estado_asistencia = 'prevista';
+
+  -- Ejecutar el procedimiento de mantenimiento.
+
+CALL pastorets_2026.sp_mantenimiento_convocatorias();
+
+-- Verificar los estados de asistencia después del mantenimiento.
+
+SELECT
+    ca.estado_asistencia,
+    COUNT(*) AS total_convocatorias
+FROM convocatorias_actores AS ca
+GROUP BY ca.estado_asistencia
+ORDER BY ca.estado_asistencia;
+
+-- Verificar que una segunda ejecución no modifica
+-- las convocatorias que ya han sido actualizadas.
+
+CALL pastorets_2026.sp_mantenimiento_convocatorias();
+
+SELECT
+    ca.estado_asistencia,
+    COUNT(*) AS total_convocatorias
+FROM convocatorias_actores AS ca
+GROUP BY ca.estado_asistencia
+ORDER BY ca.estado_asistencia;
+
+-- PRUEBA DE ERROR SIMULADO
+-- Se conserva comentada como evidencia de la prueba.
+-- No debe ejecutarse durante la instalación integral
+-- de la base de datos.
+
+-- SIGNAL SQLSTATE '45000'
+--     SET MESSAGE_TEXT = 'Error simulado para comprobar ROLLBACK';</code></pre>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="[overflow-wrap:anywhere] cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">ev_mantenimiento_convocatorias</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <dl class="mb-4 space-y-3 [overflow-wrap:anywhere] text-[#64716c]">
+                <div><dt class="font-semibold text-[#245c49]">Finalidad</dt><dd>Durante el periodo de ensayos, la revisión diaria permite detectar cada mañana las convocatorias del día anterior y las anteriores que aún figuren como previstas. Mantiene al día las solicitudes de confirmación sin alterar las asistencias ya confirmadas.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Programación</dt><dd>El evento se crea habilitado y llama a <code>sp_mantenimiento_convocatorias()</code> todos los días a las 08:00. El inicio se calcula para el día siguiente a la creación en cada instalación. La ejecución requiere que el servidor esté activo y que <code>event_scheduler</code> esté en <code>ON</code>.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Programación validada en MySQL Workbench</dt><dd>El 13/12/2026 se comprobó la creación del evento, su estado <code>ENABLED</code> y el valor <code>ON</code> de <code>event_scheduler</code>. El script incluye <code>SHOW EVENTS</code> y <code>SHOW CREATE EVENT</code> para revisar el estado y la definición.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Ejecución automática pendiente de comprobar</dt><dd>La primera ejecución se programó para el 14/12/2026 a las 08:00. El script consulta <code>LAST_EXECUTED</code> en <code>information_schema.EVENTS</code>, pero no registra ninguna fecha de ejecución. Las llamadas manuales al procedimiento no acreditan la ejecución automática.</dd></div>
+              </dl>
+              <p class="mb-2 text-sm font-semibold text-[#245c49]">Definición SQL</p>
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de ev_mantenimiento_convocatorias"><code data-sql>CREATE EVENT pastorets_2026.ev_mantenimiento_convocatorias
+ON SCHEDULE EVERY 1 DAY
+STARTS TIMESTAMP(CURDATE() + INTERVAL 1 DAY, '08:00:00')
+ENABLE
+DO
+    CALL pastorets_2026.sp_mantenimiento_convocatorias();</code></pre>
+              <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+                <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Consultas de verificación</summary>
+                <div class="min-w-0 px-4 pb-4">
+                  <div class="mb-2 flex flex-wrap items-center gap-3">
+                    <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                    <span class="text-sm text-[#245c49]" role="status"></span>
+                  </div>
+                  <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="Verificación de ev_mantenimiento_convocatorias"><code data-sql>-- Comprobar si el programador de eventos está activado.
+SHOW VARIABLES LIKE 'event_scheduler';
+
+-- Comprobar los eventos existentes en nuestra base de datos.
+SHOW EVENTS FROM pastorets_2026;
+
+
+ -- Verificar la definición completa del evento.
+
+SHOW CREATE EVENT pastorets_2026.ev_mantenimiento_convocatorias;
+
+-- Verificar la configuración y el estado del evento.
+
+SELECT
+    e.event_name,
+    e.event_definition,
+    e.status,
+    e.interval_value,
+    e.interval_field,
+    e.starts,
+    e.last_executed
+FROM information_schema.EVENTS AS e
+WHERE e.event_schema = 'pastorets_2026';</code></pre>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">trg_participantes_insertar</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <dl class="mb-4 space-y-3 text-[#64716c]">
+                <div><dt class="font-semibold text-[#245c49]">Finalidad</dt><dd>Normalizar a mayúsculas los nombres y apellidos de las nuevas altas.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Explicación técnica</dt><dd>El trigger <code>BEFORE INSERT</code> aplica <code>UPPER</code> a los tres campos <code>NEW</code> de cada fila y conserva los valores nulos.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Resultado obtenido</dt><dd>La fila de prueba se leyó como MARIA PRUEBA TRIGGER. Tras <code>ROLLBACK</code> se conservaron los 84 participantes originales.</dd></div>
+              </dl>
+              <p class="mb-2 text-sm font-semibold text-[#245c49]">Definición SQL</p>
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de trg_participantes_insertar"><code data-sql>DELIMITER $$
+
+CREATE TRIGGER pastorets_2026.trg_participantes_insertar
+BEFORE INSERT ON pastorets_2026.participantes
+FOR EACH ROW
+BEGIN
+    SET NEW.nombre = UPPER(NEW.nombre);
+    SET NEW.apellido_1 = UPPER(NEW.apellido_1);
+    SET NEW.apellido_2 = UPPER(NEW.apellido_2);
+END;
+
+DELIMITER ;</code></pre>
+              <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+                <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Consultas de verificación</summary>
+                <div class="min-w-0 px-4 pb-4">
+                  <div class="mb-2 flex flex-wrap items-center gap-3">
+                    <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                    <span class="text-sm text-[#245c49]" role="status"></span>
+                  </div>
+                  <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="Verificación de trg_participantes_insertar"><code data-sql>START TRANSACTION;
+
+INSERT INTO participantes (
+    nombre,
+    apellido_1,
+    apellido_2,
+    movil
+)
+VALUES (
+    &#39;maria&#39;,
+    &#39;prueba&#39;,
+    &#39;trigger&#39;,
+    &#39;000000000&#39;
+);
+
+-- Comprobar la conversi&#243;n autom&#225;tica a may&#250;sculas.
+
+SELECT
+    p.id_participante,
+    p.nombre,
+    p.apellido_1,
+    p.apellido_2
+FROM participantes AS p
+WHERE p.id_participante = LAST_INSERT_ID();
+
+-- Deshacer la inserci&#243;n de prueba.
+
+ROLLBACK;
+
+-- Verificar que conservamos los 84 participantes originales.
+SELECT COUNT(p.id_participante) AS total_participantes
+FROM participantes AS p;</code></pre>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">trg_auditoria_repartos</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <dl class="mb-4 space-y-3 text-[#64716c]">
+                <div><dt class="font-semibold text-[#245c49]">Finalidad</dt><dd>Registrar cada cambio de intérprete en el reparto artístico.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Explicación técnica</dt><dd>El trigger <code>AFTER UPDATE</code> compara <code>OLD.id_participante</code> y <code>NEW.id_participante</code>. Si difieren, registra la representación, el personaje y los dos intérpretes. La tabla asigna la fecha de modificación.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Resultado obtenido</dt><dd>Se registró el cambio temporal de ANGELET (personaje 23, representación 6) del intérprete 65 al 64. Tras <code>ROLLBACK</code>, se recuperó el intérprete 65 y el recuento de auditorías volvió a 0.</dd></div>
+              </dl>
+              <p class="mb-2 text-sm font-semibold text-[#245c49]">Definición SQL</p>
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de trg_auditoria_repartos"><code data-sql>DELIMITER $$
+
+CREATE TRIGGER pastorets_2026.trg_auditoria_repartos
+AFTER UPDATE ON pastorets_2026.repartos
+FOR EACH ROW
+BEGIN
+    IF OLD.id_participante &lt;&gt; NEW.id_participante THEN
+        INSERT INTO auditoria_repartos (
+            id_representacion,
+            id_personaje,
+            id_participante_anterior,
+            id_participante_nuevo
+        )
+        VALUES (
+            NEW.id_representacion,
+            NEW.id_personaje,
+            OLD.id_participante,
+            NEW.id_participante
+        );
+    END IF;
+END;
+
+DELIMITER ;</code></pre>
+              <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+                <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Consultas de verificación</summary>
+                <div class="min-w-0 px-4 pb-4">
+                  <div class="mb-2 flex flex-wrap items-center gap-3">
+                    <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                    <span class="text-sm text-[#245c49]" role="status"></span>
+                  </div>
+                  <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="Verificación de trg_auditoria_repartos"><code data-sql>START TRANSACTION;
+
+-- Cambiar temporalmente el int&#233;rprete de ANGELET
+-- en la representaci&#243;n 6.
+
+UPDATE repartos
+SET id_participante = 64
+WHERE id_representacion = 6
+    AND id_personaje = 23
+    AND id_participante = 65;
+
+-- Comprobar que el trigger ha registrado el cambio.
+
+SELECT
+    ar.id_auditoria,
+    ar.id_representacion,
+    ar.id_personaje,
+    ar.id_participante_anterior,
+    ar.id_participante_nuevo,
+    ar.fecha_modificacion
+FROM auditoria_repartos AS ar;
+
+-- Deshacer el cambio y su registro de auditor&#237;a.
+
+-- Deshacer el cambio y su registro de auditor&#237;a.
+
+ROLLBACK;
+
+-- Verificar que se ha recuperado el int&#233;rprete original.
+
+SELECT
+    r.id_representacion,
+    r.id_personaje,
+    r.id_participante
+FROM repartos AS r
+WHERE r.id_representacion = 6
+    AND r.id_personaje = 23;
+
+-- Verificar que la tabla de auditor&#237;a queda vac&#237;a.
+
+SELECT COUNT(ar.id_auditoria) AS total_auditorias
+FROM auditoria_repartos AS ar;</code></pre>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">auditoria_repartos</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <dl class="mb-4 space-y-3 text-[#64716c]">
+                <div><dt class="font-semibold text-[#245c49]">Finalidad</dt><dd>Conservar la trazabilidad de los cambios de intérprete en los repartos artísticos.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Explicación técnica</dt><dd>Cada fila identifica un evento mediante <code>id_auditoria</code>. El trigger genera las filas automáticamente y <code>DEFAULT CURRENT_TIMESTAMP</code> asigna la fecha. Los identificadores se conservan como datos históricos sin claves foráneas declaradas.</dd></div>
+                <div><dt class="font-semibold text-[#245c49]">Resultado obtenido</dt><dd>La tabla contiene 0 registros tras la prueba con <code>ROLLBACK</code>. Desde la activación del trigger no se han realizado cambios definitivos. Rita aceptó la excepción al mínimo de 15 registros para conservar un historial de modificaciones reales, sin generar registros artificiales.</dd></div>
+              </dl>
+              <p class="mb-2 text-sm font-semibold text-[#245c49]">Definición SQL</p>
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de auditoria_repartos"><code data-sql>CREATE TABLE auditoria_repartos (
+    id_auditoria INT AUTO_INCREMENT PRIMARY KEY,
+    id_representacion INT NOT NULL,
+    id_personaje INT NOT NULL,
+    id_participante_anterior INT NOT NULL,
+    id_participante_nuevo INT NOT NULL,
+    fecha_modificacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);</code></pre>
+              <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+                <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Consultas de verificación</summary>
+                <div class="min-w-0 px-4 pb-4">
+                  <div class="mb-2 flex flex-wrap items-center gap-3">
+                    <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                    <span class="text-sm text-[#245c49]" role="status"></span>
+                  </div>
+                  <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="Verificación de auditoria_repartos"><code data-sql>SELECT COUNT(ar.id_auditoria) AS total_auditorias
+FROM auditoria_repartos AS ar;</code></pre>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </details>
+
+
       <details class="my-4 min-w-0 rounded-xl border border-[#dce1d8] bg-[#f5f4ee]">
         <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">
           <span role="heading" aria-level="3">Restricciones e integridad</span>
           <span class="ml-2 inline-block rounded-md bg-[#e8f1eb] px-2 text-sm">Cumple · 4 tipos</span>
         </summary>
         <div class="min-w-0 px-4 pb-4">
-          <p class="mb-3 text-[#64716c]">Recuento del DDL final de las 19 tablas operativas. NOT NULL cuenta las declaraciones explícitas. Las claves primarias también impiden valores nulos de forma implícita. Las restricciones ya están implementadas. Usa estos ejemplos como referencia y no los ejecutes de nuevo.</p>
+          <p class="mb-3 text-[#64716c]">Recuento del DDL final acotado a las 19 tablas operativas originales. NOT NULL cuenta las declaraciones explícitas. Las claves primarias también impiden valores nulos de forma implícita. Las restricciones ya están implementadas. Usa estos ejemplos como referencia y no los ejecutes de nuevo.</p>
           <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
             <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">UNIQUE · 5 restricciones</summary>
             <div class="min-w-0 px-4 pb-4">
@@ -1546,7 +2125,7 @@ ORDER BY r.fecha, r.posicion;</code></pre>
           <span class="ml-2 inline-block rounded-md bg-[#e8f1eb] px-2 text-sm">Cumple · 3 vistas</span>
         </summary>
         <div class="min-w-0 px-4 pb-4">
-          <p class="mb-3 text-[#64716c]">Las tres vistas se ejecutaron y validaron en MySQL según la validación del proyecto. Las definiciones completas se muestran como evidencia. CREATE OR REPLACE VIEW crea o reemplaza la vista correspondiente. El esquema tiene 26 tablas, 19 operativas y 7 auxiliares, además de las 3 vistas.</p>
+          <p class="mb-3 text-[#64716c]">Las tres vistas se ejecutaron y validaron en MySQL según la validación del proyecto. Las definiciones completas se muestran como evidencia. CREATE OR REPLACE VIEW crea o reemplaza la vista correspondiente. El esquema tiene 27 tablas (19 operativas originales, 7 auxiliares y 1 de auditoría), además de las 3 vistas.</p>
           <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
             <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">info_tablas</summary>
             <div class="min-w-0 px-4 pb-4">
@@ -1571,139 +2150,92 @@ WHERE table_schema = 'pastorets_2026';</code></pre>
           <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
             <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">registros_tablas</summary>
             <div class="min-w-0 px-4 pb-4">
-              <p class="mb-3 text-[#64716c]">Combina con UNION los COUNT(*) de las 26 tablas. El recuento exacto de filas se obtiene al consultar la vista.</p>
+              <p class="mb-3 text-[#64716c]">Combina con <code>UNION</code> los <code>COUNT(*)</code> de las 27 tablas. En la prueba aislada la vista devolvió 27 filas, incluida <code>auditoria_repartos</code> con 0 registros.</p>
               <p class="mb-2 text-sm font-semibold text-[#245c49]">Definición completa de la vista</p>
               <div class="mb-2 flex flex-wrap items-center gap-3">
                 <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
                 <span class="text-sm text-[#245c49]" role="status"></span>
               </div>
               <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de registros_tablas"><code data-sql>CREATE OR REPLACE VIEW registros_tablas AS
-SELECT 'actores_actrices' AS tabla, COUNT(*) AS registros
+SELECT &#39;actores_actrices&#39; AS tabla, COUNT(*) AS registros
 FROM actores_actrices
-
 UNION
-
-SELECT 'actores_personajes', COUNT(*)
+SELECT &#39;actores_personajes&#39;, COUNT(*)
 FROM actores_personajes
-
 UNION
-
-SELECT 'convocatorias_actores', COUNT(*)
+SELECT &#39;auditoria_repartos&#39;, COUNT(*)
+FROM auditoria_repartos
+UNION
+SELECT &#39;convocatorias_actores&#39;, COUNT(*)
 FROM convocatorias_actores
-
 UNION
-
-SELECT 'convocatorias_tecnicos', COUNT(*)
+SELECT &#39;convocatorias_tecnicos&#39;, COUNT(*)
 FROM convocatorias_tecnicos
-
 UNION
-
-SELECT 'disponibilidades_representaciones', COUNT(*)
+SELECT &#39;disponibilidades_representaciones&#39;, COUNT(*)
 FROM disponibilidades_representaciones
-
 UNION
-
-SELECT 'ensayos', COUNT(*)
+SELECT &#39;ensayos&#39;, COUNT(*)
 FROM ensayos
-
 UNION
-
-SELECT 'ensayos_escenas', COUNT(*)
+SELECT &#39;ensayos_escenas&#39;, COUNT(*)
 FROM ensayos_escenas
-
 UNION
-
-SELECT 'escenas', COUNT(*)
+SELECT &#39;escenas&#39;, COUNT(*)
 FROM escenas
-
 UNION
-
-SELECT 'escenas_personajes', COUNT(*)
+SELECT &#39;escenas_personajes&#39;, COUNT(*)
 FROM escenas_personajes
-
 UNION
-
-SELECT 'especialidades', COUNT(*)
+SELECT &#39;especialidades&#39;, COUNT(*)
 FROM especialidades
-
 UNION
-
-SELECT 'incompatibilidades_personajes', COUNT(*)
+SELECT &#39;incompatibilidades_personajes&#39;, COUNT(*)
 FROM incompatibilidades_personajes
-
 UNION
-
-SELECT 'participantes', COUNT(*)
+SELECT &#39;participantes&#39;, COUNT(*)
 FROM participantes
-
 UNION
-
-SELECT 'personajes', COUNT(*)
+SELECT &#39;personajes&#39;, COUNT(*)
 FROM personajes
-
 UNION
-
-SELECT 'preferencias_ensayos', COUNT(*)
+SELECT &#39;preferencias_ensayos&#39;, COUNT(*)
 FROM preferencias_ensayos
-
 UNION
-
-SELECT 'propuesta_convocatorias_revision', COUNT(*)
+SELECT &#39;propuesta_convocatorias_revision&#39;, COUNT(*)
 FROM propuesta_convocatorias_revision
-
 UNION
-
-SELECT 'propuesta_repartos', COUNT(*)
+SELECT &#39;propuesta_repartos&#39;, COUNT(*)
 FROM propuesta_repartos
-
 UNION
-
-SELECT 'propuesta_repartos_tecnicos', COUNT(*)
+SELECT &#39;propuesta_repartos_tecnicos&#39;, COUNT(*)
 FROM propuesta_repartos_tecnicos
-
 UNION
-
-SELECT 'repartos', COUNT(*)
+SELECT &#39;repartos&#39;, COUNT(*)
 FROM repartos
-
 UNION
-
-SELECT 'repartos_tecnicos', COUNT(*)
+SELECT &#39;repartos_tecnicos&#39;, COUNT(*)
 FROM repartos_tecnicos
-
 UNION
-
-SELECT 'representaciones', COUNT(*)
+SELECT &#39;representaciones&#39;, COUNT(*)
 FROM representaciones
-
 UNION
-
-SELECT 'respaldo_convocatorias_validadas', COUNT(*)
+SELECT &#39;respaldo_convocatorias_validadas&#39;, COUNT(*)
 FROM respaldo_convocatorias_validadas
-
 UNION
-
-SELECT 'respaldo_propuesta_convocatorias', COUNT(*)
+SELECT &#39;respaldo_propuesta_convocatorias&#39;, COUNT(*)
 FROM respaldo_propuesta_convocatorias
-
 UNION
-
-SELECT 'respaldo_propuesta_convocatorias_final', COUNT(*)
+SELECT &#39;respaldo_propuesta_convocatorias_final&#39;, COUNT(*)
 FROM respaldo_propuesta_convocatorias_final
-
 UNION
-
-SELECT 'respaldo_propuesta_convocatorias_v2', COUNT(*)
+SELECT &#39;respaldo_propuesta_convocatorias_v2&#39;, COUNT(*)
 FROM respaldo_propuesta_convocatorias_v2
-
 UNION
-
-SELECT 'tecnicos', COUNT(*)
+SELECT &#39;tecnicos&#39;, COUNT(*)
 FROM tecnicos
-
 UNION
-
-SELECT 'tecnicos_especialidades', COUNT(*)
+SELECT &#39;tecnicos_especialidades&#39;, COUNT(*)
 FROM tecnicos_especialidades;</code></pre>
             </div>
           </details>
@@ -1976,6 +2508,201 @@ ORDER BY
     pe.nombre,
     ap.experiencia DESC,
     p.id_participante;</code></pre>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details id="seguridad-usuarios" class="my-4 min-w-0 rounded-xl border border-[#dce1d8] bg-[#f5f4ee]">
+        <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">
+          <span role="heading" aria-level="3">Gestión de usuarios, roles y seguridad</span>
+          <span class="ml-2 inline-block rounded-md bg-[#e8f1eb] px-2 text-sm">Completado · 2 roles · 2 usuarios · 2 pruebas superadas</span>
+        </summary>
+        <div class="min-w-0 px-4 pb-4 [overflow-wrap:anywhere]">
+          <h4 class="mb-2 font-bold text-[#245c49]">Roles y permisos</h4>
+          <p class="mb-3 text-[#64716c]">El rol de administración permite gestionar íntegramente <code>pastorets_2026</code> sin conceder privilegios globales sobre el servidor. El rol de consulta aplica el principio de mínimo privilegio. Solo permite leer los datos necesarios para consultar participantes, ensayos, representaciones y repartos.</p>
+          <div class="my-4 overflow-x-auto rounded-xl border border-[#dce1d8] bg-[#fffefa]" tabindex="0" role="region" aria-label="Comparativa de permisos">
+            <table class="w-full border-collapse text-sm text-[#202c29] [overflow-wrap:normal]">
+              <caption class="px-3 py-2 text-left font-bold text-[#245c49]">Permisos sobre <code>pastorets_2026.*</code></caption>
+              <thead class="bg-[#e8f1eb]"><tr><th scope="col" class="px-3 py-2 text-left">Cuenta</th><th scope="col" class="px-3 py-2 text-left">Rol predeterminado</th><th scope="col" class="px-3 py-2 text-left">Privilegios</th><th scope="col" class="px-3 py-2 text-left">Escritura</th></tr></thead>
+              <tbody>
+                <tr class="border-t border-[#dce1d8]"><th scope="row" class="px-3 py-2 text-left"><code>usuario_pastorets@localhost</code></th><td class="px-3 py-2"><code>rol_usuario_pastorets</code></td><td class="px-3 py-2"><code>SELECT</code></td><td class="px-3 py-2">Denegada</td></tr>
+                <tr class="border-t border-[#dce1d8]"><th scope="row" class="px-3 py-2 text-left"><code>admin_pastorets@localhost</code></th><td class="px-3 py-2"><code>rol_admin_pastorets</code></td><td class="px-3 py-2"><code>ALL PRIVILEGES</code></td><td class="px-3 py-2">Permitida</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 class="mb-2 font-bold text-[#245c49]">Creación de cuentas y asignación de roles</h4>
+          <p class="mb-3 text-[#64716c]">MySQL genera una contraseña aleatoria para cada cuenta local mediante <code>IDENTIFIED BY RANDOM PASSWORD</code>. El script asigna cada rol con <code>GRANT</code> y lo activa automáticamente al iniciar sesión con <code>SET DEFAULT ROLE</code>. Las consultas <code>SHOW GRANTS</code> verifican los permisos de cada rol y su asignación. La cláusula <code>USING</code> permite comprobar los privilegios heredados.</p>
+          <h4 class="mb-2 font-bold text-[#245c49]">Validaciones en MySQL Workbench</h4>
+          <p class="mb-3 text-[#64716c]">Ambas cuentas se conectaron correctamente. En cada sesión, <code>CURRENT_USER()</code> identificó la cuenta y <code>CURRENT_ROLE()</code> confirmó que estaba activo el rol indicado en la tabla.</p>
+          <p class="mb-3 text-[#64716c]"><strong>Solo lectura · Prueba superada.</strong> La consulta <code>SELECT</code> devolvió 84 participantes. Al probar por separado el <code>UPDATE</code> que figura comentado en el script, MySQL devolvió el <strong>error 1142</strong>. Era el resultado esperado. La denegación confirma que la cuenta puede consultar los datos y que el rol impide modificarlos.</p>
+          <p class="mb-3 text-[#64716c]"><strong>Administración · Prueba superada.</strong> MySQL permitió el mismo <code>UPDATE</code> sobre el participante con identificador 1. La asignación <code>SET nombre = nombre</code> conservó el valor original y permitió verificar el permiso de escritura.</p>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Creación de roles y usuarios</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+                <a class="font-semibold text-[#245c49] underline [overflow-wrap:anywhere]" href="usuruarios_roles.sql">usuruarios_roles.sql</a>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de Creación de roles y usuarios"><code data-sql>-- GESTIÓN DE USUARIOS Y ROLES
+-- Proyecto Els Pastorets 2026
+-- Autora: Yolanda Fontanillas
+
+USE pastorets_2026;
+
+-- Comprobar los privilegios del usuario actual.
+SHOW GRANTS FOR CURRENT_USER();
+
+-- ============================================
+-- CREACIÓN DE ROLES
+-- ============================================
+
+CREATE ROLE 'rol_admin_pastorets'@'localhost';
+
+CREATE ROLE 'rol_usuario_pastorets'@'localhost';
+
+-- ============================================
+-- ASIGNACIÓN DE PERMISOS A LOS ROLES
+-- ============================================
+
+-- Administrador: gestión integral de la base de datos.
+-- Sus permisos se limitan al proyecto Pastorets, sin afectar a otras bases de datos del servidor.
+
+GRANT ALL PRIVILEGES ON pastorets_2026.*
+TO 'rol_admin_pastorets'@'localhost';
+
+-- Usuario: consulta de participantes, ensayos, representaciones y repartos.
+-- No puede insertar, modificar ni eliminar datos.
+
+GRANT SELECT ON pastorets_2026.*
+TO 'rol_usuario_pastorets'@'localhost';
+
+-- Verificar los permisos asignados.
+
+SHOW GRANTS FOR 'rol_admin_pastorets'@'localhost';
+
+SHOW GRANTS FOR 'rol_usuario_pastorets'@'localhost';
+
+-- ============================================
+-- CREACIÓN DE USUARIOS
+-- ============================================
+
+CREATE USER 'admin_pastorets'@'localhost'
+IDENTIFIED BY RANDOM PASSWORD;
+
+CREATE USER 'usuario_pastorets'@'localhost'
+IDENTIFIED BY RANDOM PASSWORD;
+
+-- ============================================
+-- ASIGNACIÓN DE ROLES A LOS USUARIOS
+-- ============================================
+
+GRANT 'rol_admin_pastorets'@'localhost'
+TO 'admin_pastorets'@'localhost';
+
+GRANT 'rol_usuario_pastorets'@'localhost'
+TO 'usuario_pastorets'@'localhost';
+
+-- Activar los roles por defecto al iniciar sesión.
+
+SET DEFAULT ROLE 'rol_admin_pastorets'@'localhost'
+TO 'admin_pastorets'@'localhost';
+
+SET DEFAULT ROLE 'rol_usuario_pastorets'@'localhost'
+TO 'usuario_pastorets'@'localhost';
+
+-- Verificar la asignación de roles.
+
+SHOW GRANTS FOR 'admin_pastorets'@'localhost';
+
+SHOW GRANTS FOR 'usuario_pastorets'@'localhost';
+
+-- Verificar los permisos heredados de cada rol.
+
+SHOW GRANTS FOR 'admin_pastorets'@'localhost'
+USING 'rol_admin_pastorets'@'localhost';
+
+SHOW GRANTS FOR 'usuario_pastorets'@'localhost'
+USING 'rol_usuario_pastorets'@'localhost';
+
+-- Comprobar los roles predeterminados de cada usuario.
+
+SELECT
+    dr.user,
+    dr.host,
+    dr.default_role_user,
+    dr.default_role_host
+FROM mysql.default_roles AS dr
+WHERE dr.user IN ('admin_pastorets', 'usuario_pastorets');</code></pre>
+            </div>
+          </details>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Prueba de solo lectura</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+                <a class="font-semibold text-[#245c49] underline [overflow-wrap:anywhere]" href="usuario_pastorets.sql">usuario_pastorets.sql</a>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de Prueba de solo lectura"><code data-sql>use pastorets_2026;
+
+-- Comprobar el usuario conectado y su rol activo.
+
+SELECT
+    CURRENT_USER() AS usuario,
+    CURRENT_ROLE() AS rol_activo;
+
+-- Verificar que el usuario puede consultar datos.
+
+SELECT
+    p.id_participante,
+    p.nombre,
+    p.apellido_1
+FROM participantes AS p
+ORDER BY p.id_participante;
+
+-- Verificar que el usuario no puede modificar datos.
+-- Prueba sin alterar el contenido de la tabla.
+-- Resultado obtenido: ERROR 1142.
+-- MySQL deniega la modificación de datos.
+-- Prueba de seguridad superada.
+-- Ejecutar únicamente de forma individual.
+
+-- UPDATE participantes
+-- SET nombre = nombre
+-- WHERE id_participante = 1;
+
+-- Resultado obtenido: Error 1142.
+-- UPDATE command denied.
+-- Se confirma que el usuario no tiene permisos de modificación.</code></pre>
+            </div>
+          </details>
+          <details class="my-3 min-w-0 rounded-xl border border-[#dce1d8] bg-[#fffefa]">
+            <summary class="cursor-pointer rounded-xl px-4 py-3 font-semibold text-[#245c49] focus-visible:outline-3 focus-visible:outline-[#bc8540]">Prueba de administración</summary>
+            <div class="min-w-0 px-4 pb-4">
+              <div class="mb-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="cursor-pointer rounded-lg border border-[#245c49] px-3 py-1 font-semibold text-[#245c49] hover:bg-[#e8f1eb] focus-visible:outline-3 focus-visible:outline-[#bc8540]" data-copy-sql>Copiar código</button>
+                <span class="text-sm text-[#245c49]" role="status"></span>
+                <a class="font-semibold text-[#245c49] underline [overflow-wrap:anywhere]" href="administrador_pastorets.sql">administrador_pastorets.sql</a>
+              </div>
+              <pre class="m-0 overflow-x-auto rounded-lg bg-[#030719] p-4 font-mono text-sm leading-[1.65] text-[#f4f6ff]" tabindex="0" aria-label="SQL de Prueba de administración"><code data-sql>USE pastorets_2026;
+
+-- Comprobar el usuario administrador y su rol activo.
+
+SELECT
+    CURRENT_USER() AS usuario,
+    CURRENT_ROLE() AS rol_activo;
+
+ -- Verificar los permisos de modificación del administrador.
+-- Prueba sin alterar el contenido de la tabla.
+
+UPDATE participantes
+SET nombre = nombre
+WHERE id_participante = 1;
+
+-- Resultado obtenido: ejecución correcta.
+-- Se confirma que el administrador tiene permisos de modificación.
+-- Prueba de seguridad superada.</code></pre>
             </div>
           </details>
         </div>

@@ -7758,6 +7758,662 @@ INNER JOIN actores_personajes AS ap
 GROUP BY ap.experiencia
 ORDER BY ap.experiencia DESC;
 
+USE pastorets_2026;
+
+-- =====================================================
+-- OBJETOS ALMACENADOS: FUNCIONES UDF
+-- =====================================================
+
+-- UDF 1: Obtener el nombre completo del participante.
+-- CONCAT_WS permite omitir el segundo apellido si es NULL.
+
+CREATE FUNCTION pastorets_2026.fx_nombre_completo(
+    nombre VARCHAR(50),
+    apellido_1 VARCHAR(50),
+    apellido_2 VARCHAR(50)
+)
+RETURNS VARCHAR(152)
+DETERMINISTIC
+NO SQL
+RETURN CONCAT_WS(' ', nombre, apellido_1, apellido_2);
+
+SELECT
+    p.id_participante,
+    fx_nombre_completo(
+        p.nombre,
+        p.apellido_1,
+        p.apellido_2
+    ) AS nombre_completo
+FROM participantes AS p
+ORDER BY p.apellido_1, p.apellido_2;
+
+-- Verificar la función sin segundo apellido.
+SELECT pastorets_2026.fx_nombre_completo(
+    'MARIA', 'BOSCH', NULL
+) AS nombre_completo;
+
+
+-- UDF 2: Obtener el total de representaciones de un actor.
+-- DISTINCT evita contabilizar dos veces una representación
+-- cuando el intérprete tiene asignados GETSÉ y SIMEÓ.
+
+CREATE FUNCTION pastorets_2026.fx_total_representaciones(
+    id_actor INT
+)
+RETURNS INT UNSIGNED
+NOT DETERMINISTIC
+READS SQL DATA
+RETURN (
+    SELECT COUNT(DISTINCT r.id_representacion)
+    FROM repartos AS r
+    WHERE r.id_participante = id_actor
+);
+
+-- Verificar el funcionamiento de la UDF 2.
+-- Mostrar el nombre completo y el total de representaciones
+-- asignadas a cada intérprete.
+
+SELECT
+    p.id_participante,
+    fx_nombre_completo(
+        p.nombre,
+        p.apellido_1,
+        p.apellido_2
+    ) AS nombre_completo,
+    fx_total_representaciones(
+        p.id_participante
+    ) AS total_representaciones
+FROM participantes AS p
+INNER JOIN actores_actrices AS a
+    ON p.id_participante = a.id_participante
+ORDER BY total_representaciones DESC, nombre_completo;
+
+-- =====================================================
+-- OBJETOS ALMACENADOS: STORED PROCEDURES
+-- =====================================================
+
+-- SP 1: Consultar los ensayos asignados a un participante.
+
+DELIMITER $$
+
+CREATE PROCEDURE pastorets_2026.sp_convocatorias_participante(
+    IN id_actor INT
+)
+READS SQL DATA
+BEGIN
+    IF NOT EXISTS (
+        SELECT p.id_participante
+        FROM participantes AS p
+        WHERE p.id_participante = id_actor
+    ) THEN
+        SELECT 'El participante no existe' AS mensaje;
+
+    ELSEIF NOT EXISTS (
+        SELECT ca.id_participante
+        FROM convocatorias_actores AS ca
+        WHERE ca.id_participante = id_actor
+    ) THEN
+        SELECT 'El participante no tiene convocatorias artísticas' AS mensaje;
+
+    ELSE
+        SELECT
+            p.id_participante,
+            fx_nombre_completo(
+                p.nombre,
+                p.apellido_1,
+                p.apellido_2
+            ) AS nombre_completo,
+            e.fecha,
+            e.hora,
+            e.tipo,
+            pe.nombre AS personaje
+        FROM convocatorias_actores AS ca
+        INNER JOIN participantes AS p
+            ON ca.id_participante = p.id_participante
+        INNER JOIN ensayos AS e
+            ON ca.id_ensayo = e.id_ensayo
+        INNER JOIN personajes AS pe
+            ON ca.id_personaje = pe.id_personaje
+        WHERE ca.id_participante = id_actor
+        ORDER BY e.fecha, e.hora;
+    END IF;
+END;
+
+DELIMITER ;
+
+-- VERIFICACIONES DEL STORED PROCEDURE 1
+
+-- Caso 1: Participante existente con convocatorias artísticas.
+-- Resultado esperado: listado de ensayos asignados a Nora.
+CALL pastorets_2026.sp_convocatorias_participante(60);
+
+-- Caso 2: Participante existente sin convocatorias artísticas.
+-- Resultado esperado: El participante no tiene convocatorias artísticas.
+CALL pastorets_2026.sp_convocatorias_participante(72);
+
+-- Caso 3: Participante inexistente.
+-- Resultado esperado: El participante no existe.
+CALL pastorets_2026.sp_convocatorias_participante(999);
+
+-- =====================================================
+-- OBJETOS ALMACENADOS: TRIGGERS
+-- =====================================================
+
+-- TRIGGER 1: Normalizar los nombres y apellidos
+-- antes de insertar un nuevo participante.
+
+DELIMITER $$
+
+CREATE TRIGGER pastorets_2026.trg_participantes_insertar
+BEFORE INSERT ON pastorets_2026.participantes
+FOR EACH ROW
+BEGIN
+    SET NEW.nombre = UPPER(NEW.nombre);
+    SET NEW.apellido_1 = UPPER(NEW.apellido_1);
+    SET NEW.apellido_2 = UPPER(NEW.apellido_2);
+END;
+
+DELIMITER ;
+
+-- VERIFICACIÓN DEL TRIGGER 1
+
+-- Insertar un participante ficticio en minúsculas.
+
+START TRANSACTION;
+
+INSERT INTO participantes (
+    nombre,
+    apellido_1,
+    apellido_2,
+    movil
+)
+VALUES (
+    'maria',
+    'prueba',
+    'trigger',
+    '000000000'
+);
+
+-- Comprobar la conversión automática a mayúsculas.
+
+SELECT
+    p.id_participante,
+    p.nombre,
+    p.apellido_1,
+    p.apellido_2
+FROM participantes AS p
+WHERE p.id_participante = LAST_INSERT_ID();
+
+-- Deshacer la inserción de prueba.
+
+ROLLBACK;
+
+-- Verificar que conservamos los 84 participantes originales.
+SELECT COUNT(p.id_participante) AS total_participantes
+FROM participantes AS p;
+
+-- =====================================================
+-- TRIGGER 2: AUDITORÍA DE REPARTOS ARTÍSTICOS
+-- =====================================================
+
+-- JUSTIFICACIÓN DE LA TABLA DE AUDITORÍA
+--
+-- La tabla auditoria_repartos tiene como finalidad garantizar la trazabilidad de los cambios de intérprete en los repartos.
+--
+-- Sus registros se generan automáticamente mediante un trigger AFTER UPDATE cuando se modifica un intérprete.
+--
+-- Inicialmente contiene 0 registros porque todavía no se han realizado modificaciones definitivas en los repartos.
+--
+-- Se justifica la excepción al requisito mínimo de 15 registros por tratarse de una tabla de auditoría de crecimiento dinámico.
+--
+-- No se generan registros artificiales para alcanzar dicho mínimo, ya que se comprometería la fiabilidad del historial de cambios.
+--
+-- Su funcionamiento ha sido validado mediante una transacción de prueba y ROLLBACK, preservando los datos originales.
+
+-- Crear una tabla para conservar el historial de cambios de intérpretes en los repartos de las representaciones.
+
+CREATE TABLE auditoria_repartos (
+    id_auditoria INT AUTO_INCREMENT PRIMARY KEY,
+    id_representacion INT NOT NULL,
+    id_personaje INT NOT NULL,
+    id_participante_anterior INT NOT NULL,
+    id_participante_nuevo INT NOT NULL,
+    fecha_modificacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- TRIGGER 2: Registrar automáticamente los cambios
+-- de intérprete en los repartos artísticos.
+-- OLD contiene los valores anteriores a la modificación.
+-- NEW contiene los nuevos valores.
+
+DELIMITER $$
+
+CREATE TRIGGER pastorets_2026.trg_auditoria_repartos
+AFTER UPDATE ON pastorets_2026.repartos
+FOR EACH ROW
+BEGIN
+    IF OLD.id_participante <> NEW.id_participante THEN
+        INSERT INTO auditoria_repartos (
+            id_representacion,
+            id_personaje,
+            id_participante_anterior,
+            id_participante_nuevo
+        )
+        VALUES (
+            NEW.id_representacion,
+            NEW.id_personaje,
+            OLD.id_participante,
+            NEW.id_participante
+        );
+    END IF;
+END;
+
+DELIMITER ;
+
+-- Buscar posibles sustitutos para verificar el trigger de auditoría.
+
+SELECT
+    r.id_representacion,
+    r.id_personaje,
+    pe.nombre AS personaje,
+    r.id_participante AS interprete_actual,
+    ap.id_participante AS posible_sustituto
+FROM repartos AS r
+INNER JOIN personajes AS pe
+    ON r.id_personaje = pe.id_personaje
+INNER JOIN actores_personajes AS ap
+    ON r.id_personaje = ap.id_personaje
+INNER JOIN disponibilidades_representaciones AS dr
+    ON ap.id_participante = dr.id_participante
+    AND r.id_representacion = dr.id_representacion
+WHERE ap.id_participante <> r.id_participante
+    AND pe.nombre NOT IN ('GETSÉ', 'SIMEÓ')
+    AND NOT EXISTS (
+        SELECT r2.id_participante
+        FROM repartos AS r2
+        WHERE r2.id_representacion = r.id_representacion
+            AND r2.id_participante = ap.id_participante
+    )
+LIMIT 10;
+
+-- Verificar que el sustituto no tiene un reparto técnico
+-- en la misma representación.
+
+SELECT
+    rt.id_representacion,
+    rt.id_participante,
+    rt.id_especialidad
+FROM repartos_tecnicos AS rt
+WHERE rt.id_representacion = 6
+    AND rt.id_participante = 64;
+
+ -- VERIFICACIÓN DEL TRIGGER 2
+
+-- Iniciar una transacción para realizar una prueba reversible.
+
+START TRANSACTION;
+
+-- Cambiar temporalmente el intérprete de ANGELET
+-- en la representación 6.
+
+UPDATE repartos
+SET id_participante = 64
+WHERE id_representacion = 6
+    AND id_personaje = 23
+    AND id_participante = 65;
+
+-- Comprobar que el trigger ha registrado el cambio.
+
+SELECT
+    ar.id_auditoria,
+    ar.id_representacion,
+    ar.id_personaje,
+    ar.id_participante_anterior,
+    ar.id_participante_nuevo,
+    ar.fecha_modificacion
+FROM auditoria_repartos AS ar;
+
+-- Deshacer el cambio y su registro de auditoría.
+
+-- Deshacer el cambio y su registro de auditoría.
+
+ROLLBACK;
+
+-- Verificar que se ha recuperado el intérprete original.
+
+SELECT
+    r.id_representacion,
+    r.id_personaje,
+    r.id_participante
+FROM repartos AS r
+WHERE r.id_representacion = 6
+    AND r.id_personaje = 23;
+
+-- Verificar que la tabla de auditoría queda vacía.
+
+SELECT COUNT(ar.id_auditoria) AS total_auditorias
+FROM auditoria_repartos AS ar;
+
+-- =====================================================
+-- ACTUALIZACIÓN DE LA VISTA REGISTROS_TABLAS
+-- =====================================================
+
+-- Incorporar la nueva tabla auditoria_repartos.
+-- La vista pasa de mostrar 26 a 27 tablas.
+
+CREATE OR REPLACE VIEW registros_tablas AS
+SELECT 'actores_actrices' AS tabla, COUNT(*) AS registros
+FROM actores_actrices
+UNION
+SELECT 'actores_personajes', COUNT(*)
+FROM actores_personajes
+UNION
+SELECT 'auditoria_repartos', COUNT(*)
+FROM auditoria_repartos
+UNION
+SELECT 'convocatorias_actores', COUNT(*)
+FROM convocatorias_actores
+UNION
+SELECT 'convocatorias_tecnicos', COUNT(*)
+FROM convocatorias_tecnicos
+UNION
+SELECT 'disponibilidades_representaciones', COUNT(*)
+FROM disponibilidades_representaciones
+UNION
+SELECT 'ensayos', COUNT(*)
+FROM ensayos
+UNION
+SELECT 'ensayos_escenas', COUNT(*)
+FROM ensayos_escenas
+UNION
+SELECT 'escenas', COUNT(*)
+FROM escenas
+UNION
+SELECT 'escenas_personajes', COUNT(*)
+FROM escenas_personajes
+UNION
+SELECT 'especialidades', COUNT(*)
+FROM especialidades
+UNION
+SELECT 'incompatibilidades_personajes', COUNT(*)
+FROM incompatibilidades_personajes
+UNION
+SELECT 'participantes', COUNT(*)
+FROM participantes
+UNION
+SELECT 'personajes', COUNT(*)
+FROM personajes
+UNION
+SELECT 'preferencias_ensayos', COUNT(*)
+FROM preferencias_ensayos
+UNION
+SELECT 'propuesta_convocatorias_revision', COUNT(*)
+FROM propuesta_convocatorias_revision
+UNION
+SELECT 'propuesta_repartos', COUNT(*)
+FROM propuesta_repartos
+UNION
+SELECT 'propuesta_repartos_tecnicos', COUNT(*)
+FROM propuesta_repartos_tecnicos
+UNION
+SELECT 'repartos', COUNT(*)
+FROM repartos
+UNION
+SELECT 'repartos_tecnicos', COUNT(*)
+FROM repartos_tecnicos
+UNION
+SELECT 'representaciones', COUNT(*)
+FROM representaciones
+UNION
+SELECT 'respaldo_convocatorias_validadas', COUNT(*)
+FROM respaldo_convocatorias_validadas
+UNION
+SELECT 'respaldo_propuesta_convocatorias', COUNT(*)
+FROM respaldo_propuesta_convocatorias
+UNION
+SELECT 'respaldo_propuesta_convocatorias_final', COUNT(*)
+FROM respaldo_propuesta_convocatorias_final
+UNION
+SELECT 'respaldo_propuesta_convocatorias_v2', COUNT(*)
+FROM respaldo_propuesta_convocatorias_v2
+UNION
+SELECT 'tecnicos', COUNT(*)
+FROM tecnicos
+UNION
+SELECT 'tecnicos_especialidades', COUNT(*)
+FROM tecnicos_especialidades;
+
+
+-- Verificar la actualización de la vista.
+
+SELECT
+    rt.tabla,
+    rt.registros
+FROM registros_tablas AS rt
+ORDER BY rt.tabla;
+
+USE pastorets_2026;
+
+-- Ampliar el campo estado_asistencia e incorporar un nuevo estado
+-- para gestionar las convocatorias pendientes de confirmación.
+
+ALTER TABLE convocatorias_actores
+    DROP CHECK convocatorias_actores_chk_1,
+    MODIFY COLUMN estado_asistencia VARCHAR(25)
+        NOT NULL DEFAULT 'prevista',
+    ADD CONSTRAINT convocatorias_actores_chk_1
+        CHECK (estado_asistencia IN (
+            'prevista',
+            'asistio',
+            'ausente',
+            'pendiente_confirmacion'
+        ));
+
+-- Verificar la modificación.
+
+SHOW CREATE TABLE convocatorias_actores;
+
+-- =====================================================
+-- PROCEDIMIENTO ALMACENADO DE MANTENIMIENTO
+-- =====================================================
+
+-- JUSTIFICACIÓN:
+-- Este procedimiento permite mantener actualizados los estados
+-- de asistencia de las convocatorias artísticas.
+--
+-- Cuando un ensayo pertenece a una fecha anterior a la actual
+-- y su asistencia continúa como prevista, se cambia su estado
+-- a pendiente_confirmacion.
+--
+-- No se presupone la asistencia ni la ausencia del participante,
+-- ya que ambas deben ser confirmadas por la organización.
+--
+-- Se utilizan transacciones para garantizar la integridad de
+-- los datos y revertir los cambios si se produce algún error.
+--
+-- Este procedimiento podrá ejecutarse automáticamente mediante
+-- un evento programado, evitando tareas manuales repetitivas.
+
+DELIMITER $$
+
+CREATE PROCEDURE pastorets_2026.sp_mantenimiento_convocatorias()
+MODIFIES SQL DATA
+BEGIN
+
+    -- Gestionar posibles errores durante la transacción.
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    -- Iniciar la transacción.
+    START TRANSACTION;
+
+    -- Actualizar las convocatorias pendientes de confirmación.
+    UPDATE convocatorias_actores AS ca
+    INNER JOIN ensayos AS e
+        ON ca.id_ensayo = e.id_ensayo
+    SET ca.estado_asistencia = 'pendiente_confirmacion'
+    WHERE e.fecha < CURDATE()
+        AND ca.estado_asistencia = 'prevista';
+
+    -- Confirmar los cambios.
+    COMMIT;
+
+END;
+
+DELIMITER ;
+
+-- Comprobar las convocatorias pendientes de actualización.
+
+SELECT
+    COUNT(*) AS convocatorias_pendientes
+FROM convocatorias_actores AS ca
+INNER JOIN ensayos AS e
+    ON ca.id_ensayo = e.id_ensayo
+WHERE e.fecha < CURDATE()
+    AND ca.estado_asistencia = 'prevista';
+
+  -- Ejecutar el procedimiento de mantenimiento.
+
+CALL pastorets_2026.sp_mantenimiento_convocatorias();
+
+-- Verificar los estados de asistencia después del mantenimiento.
+
+SELECT
+    ca.estado_asistencia,
+    COUNT(*) AS total_convocatorias
+FROM convocatorias_actores AS ca
+GROUP BY ca.estado_asistencia
+ORDER BY ca.estado_asistencia;  
+
+-- Verificar que una segunda ejecución no modifica
+-- las convocatorias que ya han sido actualizadas.
+
+CALL pastorets_2026.sp_mantenimiento_convocatorias();
+
+SELECT
+    ca.estado_asistencia,
+    COUNT(*) AS total_convocatorias
+FROM convocatorias_actores AS ca
+GROUP BY ca.estado_asistencia
+ORDER BY ca.estado_asistencia;
+
+-- Confirmar la asistencia a los ensayos de días anteriores
+-- según la información facilitada por la organización.
+
+UPDATE convocatorias_actores AS ca
+INNER JOIN ensayos AS e
+    ON ca.id_ensayo = e.id_ensayo
+SET ca.estado_asistencia = 'asistio'
+WHERE e.fecha < CURDATE()
+    AND ca.estado_asistencia = 'pendiente_confirmacion';
+
+-- Verificar los estados de asistencia.
+
+SELECT
+    ca.estado_asistencia,
+    COUNT(*) AS total_convocatorias
+FROM convocatorias_actores AS ca
+GROUP BY ca.estado_asistencia
+ORDER BY ca.estado_asistencia;
+
+-- PRUEBA DE ERROR SIMULADO
+-- Se conserva comentada como evidencia de la prueba.
+-- No debe ejecutarse durante la instalación integral
+-- de la base de datos.
+
+-- SIGNAL SQLSTATE '45000'
+--     SET MESSAGE_TEXT = 'Error simulado para comprobar ROLLBACK';
+
+USE pastorets_2026;
+
+-- Comprobar si el programador de eventos está activado.
+SHOW VARIABLES LIKE 'event_scheduler';
+
+-- Comprobar los eventos existentes en nuestra base de datos.
+SHOW EVENTS FROM pastorets_2026;
+
+-- =====================================================
+-- EVENTO PROGRAMADO: MANTENIMIENTO DE CONVOCATORIAS
+-- =====================================================
+
+-- Ejecutar diariamente a las 08:00 el procedimiento de mantenimiento de convocatorias.
+-- Permite detectar asistencias pendientes de confirmar de ensayos ya celebrados, sin alterar las confirmadas.
+-- NOTA PARA LA EVALUACIÓN DEL PROYECTO:
+-- Evento creado y verificado el 13/12/2026.
+-- Fecha de entrega del proyecto: 14/12/2026.
+-- Primera ejecución programada: 14/12/2026 a las 08:00.
+-- El evento se ejecutará diariamente a las 08:00, siempre que el servidor MySQL esté activo y el programador de eventos (event_scheduler) esté en ON.
+--
+-- En caso de instalar la BBDD en otro servidor, la primera ejecución se programará para el día siguiente a su creación.
+--
+-- Los resultados del mantenimiento pueden variar según la fecha en la que se evalúe el proyecto, debido al uso de la función CURDATE().
+
+CREATE EVENT pastorets_2026.ev_mantenimiento_convocatorias
+ON SCHEDULE EVERY 1 DAY
+STARTS TIMESTAMP(CURDATE() + INTERVAL 1 DAY, '08:00:00')
+ENABLE
+DO
+    CALL pastorets_2026.sp_mantenimiento_convocatorias();
+
+ SHOW EVENTS FROM pastorets_2026;   
+
+ -- Verificar la definición completa del evento.
+
+SHOW CREATE EVENT pastorets_2026.ev_mantenimiento_convocatorias;
+
+-- Verificar la configuración y el estado del evento.
+
+SELECT
+    e.event_name,
+    e.event_definition,
+    e.status,
+    e.interval_value,
+    e.interval_field,
+    e.starts,
+    e.last_executed¡
+FROM information_schema.EVENTS AS e
+WHERE e.event_schema = 'pastorets_2026';
+
+-- =====================================================
+-- VERIFICACIÓN FINAL DE PROCEDIMIENTOS Y EVENTOS
+-- Fecha: 13/12/2026
+-- =====================================================
+
+USE pastorets_2026;
+
+SHOW PROCEDURE STATUS
+WHERE Db = 'pastorets_2026';
+
+SHOW CREATE PROCEDURE pastorets_2026.sp_mantenimiento_convocatorias;
+
+SHOW EVENTS FROM pastorets_2026;
+
+SELECT
+    e.event_name,
+    e.event_definition,
+    e.status,
+    e.starts,
+    e.last_executed
+FROM information_schema.EVENTS AS e
+WHERE e.event_schema = 'pastorets_2026';
+
+SHOW VARIABLES LIKE 'event_scheduler';
+
+-- RESULTADOS DE LA VALIDACIÓN:
+-- Dos procedimientos almacenados creados correctamente.
+-- Procedimiento de mantenimiento con gestión de transacciones.
+-- Evento ev_mantenimiento_convocatorias creado y habilitado.
+-- Frecuencia de ejecución: cada 1 día.
+-- Inicio programado: 14/12/2026.
+-- El evento llama a sp_mantenimiento_convocatorias().
+-- Planificador de eventos: ON.
+-- Primera ejecución automática pendiente.
+-- Pendiente confirmar COMMIT en el procedimiento.
+-- Verificaciones realizadas en MySQL Workbench.
+
 -- =====================================================
 -- REVISIÓN DE NORMALIZACIÓN: TABLAS AUXILIARES
 -- =====================================================

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="er-integrado" viewBox="0 0 3560 3000" width="3560" height="3000" role="img" aria-labelledby="er-title er-desc">
+<svg xmlns="http://www.w3.org/2000/svg" id="er-integrado" viewBox="0 0 3560 3390" width="3560" height="3390" role="img" aria-labelledby="er-title er-desc">
 <title id="er-title">Els Pastorets 2026 · Diagrama Entidad-Relación lógico</title>
-<desc id="er-desc">Un único diagrama de Chen conectado, con ocho entidades dibujadas una vez, once relaciones, atributos, cardinalidades y especialización total y solapada.</desc>
+<desc id="er-desc">Diagrama de Chen con nueve entidades, once relaciones y un vínculo de generación del historial entre REPARTOS y AUDITORIA_REPARTOS.</desc>
 <style>
 #er-integrado { font-family: Segoe UI, Arial, sans-serif; }
 text { text-anchor: middle; fill: #245c49; }
@@ -22,9 +22,9 @@ text { text-anchor: middle; fill: #245c49; }
 .bridge { fill: none; stroke: #fffefa; stroke-width: 13; }
 .cardinality { font-size: 17px; font-weight: 600; fill: #64716c; stroke: #fffefa; stroke-width: 5; paint-order: stroke; }
 </style>
-<rect width="3560" height="3000" fill="#fffefa"/>
+<rect width="3560" height="3390" fill="#fffefa"/>
 <text x="1780" y="82" class="title">Els Pastorets 2026 · Diagrama E/R lógico</text>
-<text x="1780" y="122" class="caption">8 entidades · 11 relaciones · 19 tablas operativas</text>
+<text x="1780" y="122" class="caption">9 entidades · 11 relaciones · 19 tablas operativas originales y 1 de auditoría</text>
 <text x="1780" y="158" class="caption">Rectángulo: entidad · Rombo: relación · Elipse: atributo · Subrayado: identificador · UK: unicidad</text>
 <path class="edge" d="M2600.0 1798.0 L2600.0 1383.0"/>
 <path class="edge" d="M2610.0 1798.0 L2610.0 1383.0"/>
@@ -204,4 +204,20 @@ text { text-anchor: middle; fill: #245c49; }
 <text x="1810" y="2722" class="note">Una regidora interpreta a SANT GABRIEL y la otra queda libre de asignación artística.</text>
 <text x="1810" y="2754" class="note">La planificación contempla tres ensayos ordinarios y uno general por intérprete, con excepciones justificadas.</text>
 <text x="1810" y="2786" class="note">Los repartos consideran disponibilidad, experiencia por personaje, rotación y oportunidades para nuevos intérpretes.</text>
+<g aria-label="Auditoría de repartos">
+<path d="M1485 2337 V2480 H1780 V3030" fill="none" stroke="#bc8540" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="1950" y="2990" class="small">AFTER UPDATE · 0..N cambios</text>
+<g class="attribute-edge">
+<path d="M1660 3057 L1180 3160 M1725 3084 L1420 3260 M1780 3084 V3215 M1845 3084 L2140 3260 M1900 3057 L2410 3160 M1660 3070 L1130 3270"/>
+</g>
+<rect class="entity" x="1660" y="3030" width="240" height="54"/>
+<text x="1780" y="3064" class="name">AUDITORIA_REPARTOS</text>
+<ellipse class="attribute" cx="1180" cy="3160" rx="105" ry="20"/><text x="1180" y="3166" class="attr key">id_auditoria</text>
+<ellipse class="attribute" cx="1420" cy="3260" rx="107" ry="20"/><text x="1420" y="3266" class="attr">id_representacion</text>
+<ellipse class="attribute" cx="1780" cy="3215" rx="95" ry="20"/><text x="1780" y="3221" class="attr">id_personaje</text>
+<ellipse class="attribute" cx="2140" cy="3260" rx="142" ry="20"/><text x="2140" y="3266" class="attr">id_participante_anterior</text>
+<ellipse class="attribute" cx="2410" cy="3160" rx="135" ry="20"/><text x="2410" y="3166" class="attr">id_participante_nuevo</text>
+<ellipse class="attribute" cx="1130" cy="3270" rx="125" ry="20"/><text x="1130" y="3276" class="attr">fecha_modificacion</text>
+<text x="1780" y="3350" class="small">La línea discontinua indica generación del historial mediante el trigger. Los identificadores históricos se guardan sin FK declaradas.</text>
+</g>
 </svg>
